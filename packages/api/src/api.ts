@@ -466,11 +466,13 @@ export const getAPI = () => {
      */
     syncExternalUser: async (
       externalUserId: string,
+      externalUserEmail: string,
     ): Promise<ApiResponse<void>> => {
       return post(
         `${getBaseUrl()}/api/user/external`,
         {
           externalUserId,
+          externalUserEmail,
         },
         headers,
       );

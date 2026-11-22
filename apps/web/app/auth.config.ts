@@ -115,7 +115,7 @@ export const authConfig = {
               .setHeaders({
                 Authorization: `Bearer ${account.access_token}`,
               })
-              .syncExternalUser(profile.sub);
+              .syncExternalUser(profile.sub, profile.email ?? "");
           } catch (err: unknown) {
             if (typeof err === "object" && err !== null && "response" in err) {
               console.error(

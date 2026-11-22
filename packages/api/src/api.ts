@@ -464,18 +464,8 @@ export const getAPI = () => {
     /**
      * Should be called from server-side only after first login with external IDP
      */
-    syncExternalUser: async (
-      externalUserId: string,
-      externalUserEmail: string,
-    ): Promise<ApiResponse<void>> => {
-      return post(
-        `${getBaseUrl()}/api/user/external`,
-        {
-          externalUserId,
-          externalUserEmail,
-        },
-        headers,
-      );
+    syncExternalUser: async (): Promise<ApiResponse<void>> => {
+      return post(`${getBaseUrl()}/api/user/external`, {}, headers);
     },
   };
 };

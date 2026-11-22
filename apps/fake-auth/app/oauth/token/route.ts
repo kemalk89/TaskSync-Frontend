@@ -27,7 +27,8 @@ export async function POST(request: Request) {
   const jwt = await new SignJWT({
     sub: user.id,
     name: user.name,
-    email: user.email,
+    "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier":
+      user.id,
   })
     .setProtectedHeader({ alg: "RS256", kid: "test-key-id" })
     .setIssuedAt()

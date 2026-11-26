@@ -11,7 +11,8 @@ import { getAPI } from "@app/api";
 import { getQueryKeyFetchTicketById } from "../constants";
 import { UpdateTicketCommand } from "../../../../api/src/request.models";
 import { TextDate } from "../../text-date";
-import { Badge } from "react-bootstrap";
+import Link from "next/link";
+import { Badge, Breadcrumb } from "react-bootstrap";
 
 type Props = {
   ticketId: number;
@@ -41,6 +42,18 @@ export const TicketViewPage = ({ ticketId }: Props) => {
 
   return (
     <div>
+      <Breadcrumb>
+        <Breadcrumb.Item linkAs={Link} href="/projects">
+          Projekte
+        </Breadcrumb.Item>
+        <Breadcrumb.Item
+          linkAs={Link}
+          href={`/projects/${ticketResult.data.project.id}`}
+        >
+          {ticketResult.data.project.title}
+        </Breadcrumb.Item>
+        <Breadcrumb.Item active>{ticketResult.data.title}</Breadcrumb.Item>
+      </Breadcrumb>
       <h3 style={{ display: "flex", gap: "8px" }}>
         <TicketIcon ticket={ticketResult.data} />
         <div className="flex-grow-1">

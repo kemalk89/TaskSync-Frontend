@@ -13,5 +13,5 @@ export const TicketStatusLabel = ({ ticket }: { ticket: TicketResponse }) => {
     return <Badge bg={bg}>{ticket.Status.name}</Badge>;
   }
 
-  return null;
+  return <Badge bg={"secondary"}>Noch kein Status</Badge>;
 };

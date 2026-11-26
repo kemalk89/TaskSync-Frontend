@@ -13,6 +13,9 @@ import { UpdateTicketCommand } from "../../../../api/src/request.models";
 import { TextDate } from "../../text-date";
 import Link from "next/link";
 import { Badge, Breadcrumb } from "react-bootstrap";
+import { TicketStatusLabel } from "../tickets/ticket-status-label";
+import { UserName } from "../../components/user-name/user-name";
+import styles from "./styles.module.css";
 
 type Props = {
   ticketId: number;
@@ -54,56 +57,79 @@ export const TicketViewPage = ({ ticketId }: Props) => {
         </Breadcrumb.Item>
         <Breadcrumb.Item active>{ticketResult.data.title}</Breadcrumb.Item>
       </Breadcrumb>
-      <h3 style={{ display: "flex", gap: "8px" }}>
-        <TicketIcon ticket={ticketResult.data} />
-        <div className="flex-grow-1">
-          <EditableLine
-            as="div"
-            validationMessage="Geben Sie bitte ein Titel ein."
-            value={ticketResult.data.title}
-            onSubmit={(newTitle) => updateTicket({ title: newTitle })}
-            isSubmitting={isPending}
-            isSuccess={isSuccess}
-          />
-        </div>
-      </h3>
-      <p>
-        <small>
-          erstellt von {ticketResult?.data?.createdBy?.username}, am{" "}
-          <TextDate date={ticketResult?.data?.createdDate} />
-        </small>
-      </p>
-      {ticketResult.data.labels?.length > 0 && (
-        <div>
-          <h4>Labels</h4>
-          {ticketResult.data.labels.map((i) => (
-            <Badge key={i.id}>{i.text}</Badge>
-          ))}
-        </div>
-      )}
-      <div className="mt-4">
-        <h4>Beschreibung</h4>
-        <TextEditorReadonly
-          placeholder="Noch keine Beschreibung vorhanden. Hier klicken, um eine Beschreibung zu schreiben."
-          content={ticketResult.data.description}
-          onSubmit={(newContent) =>
-            updateTicket({
-              description: JSON.stringify(newContent),
-            })
-          }
-          isSubmitting={isPending}
-          isSuccess={isSuccess}
-        />
-      </div>
-      {!ticketResult.data.parentId && (
-        <div className="mt-4">
-          <h4>{t("ticket.subtasks.title")}</h4>
-          <TicketSubtasks ticket={ticketResult.data} />
-        </div>
-      )}
-      <div className="mt-4">
-        <h4>Kommentare</h4>
-        <TicketComments ticketId={ticketId as unknown as string} />
+      <div className={styles.ticketLayout}>
+        <main>
+          <h3 style={{ display: "flex", gap: "8px" }}>
+            <TicketIcon ticket={ticketResult.data} />
+            <div className="flex-grow-1">
+              <EditableLine
+                as="div"
+                validationMessage="Geben Sie bitte ein Titel ein."
+                value={ticketResult.data.title}
+                onSubmit={(newTitle) => updateTicket({ title: newTitle })}
+                isSubmitting={isPending}
+                isSuccess={isSuccess}
+              />
+            </div>
+          </h3>
+          {ticketResult.data.labels?.length > 0 && (
+            <div>
+              <h4>Labels</h4>
+              {ticketResult.data.labels.map((i) => (
+                <Badge key={i.id}>{i.text}</Badge>
+              ))}
+            </div>
+          )}
+          <div className="mt-4">
+            <h4>Beschreibung</h4>
+            <TextEditorReadonly
+              placeholder="Noch keine Beschreibung vorhanden. Hier klicken, um eine Beschreibung zu schreiben."
+              content={ticketResult.data.description}
+              onSubmit={(newContent) =>
+                updateTicket({
+                  description: JSON.stringify(newContent),
+                })
+              }
+              isSubmitting={isPending}
+              isSuccess={isSuccess}
+            />
+          </div>
+          {!ticketResult.data.parentId && (
+            <div className="mt-4">
+              <h4>{t("ticket.subtasks.title")}</h4>
+              <TicketSubtasks ticket={ticketResult.data} />
+            </div>
+          )}
+          <div className="mt-4">
+            <h4>Kommentare</h4>
+            <TicketComments ticketId={ticketId as unknown as string} />
+          </div>
+        </main>
+        <aside>
+          <h4>Details</h4>
+          <dl className="mb-0">
+            <dt>Status</dt>
+            <dd className="mb-3">
+              <TicketStatusLabel ticket={ticketResult.data} />
+            </dd>
+            <dt>Bearbeiter</dt>
+            <dd className="mb-3">
+              {ticketResult.data.assignee ? (
+                <UserName user={ticketResult.data.assignee} />
+              ) : (
+                <span className="text-body-secondary">Nicht zugewiesen</span>
+              )}
+            </dd>
+            <dt>Erstellt von</dt>
+            <dd className="mb-3">
+              {ticketResult.data.createdBy?.username ?? "Unbekannt"}
+            </dd>
+            <dt>Erstellt am</dt>
+            <dd className="mb-0">
+              <TextDate date={ticketResult.data.createdDate} />
+            </dd>
+          </dl>
+        </aside>
       </div>
     </div>
   );

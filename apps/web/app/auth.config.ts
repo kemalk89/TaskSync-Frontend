@@ -265,7 +265,7 @@ async function refreshTokensByProviderAuth0(token: JWT) {
         : token.refreshToken,
     };
   } catch (error) {
-    console.error("Error refreshing access_token", error);
+    console.error("Error refreshing access_token (Auth0)", error);
     // If we fail to refresh the token, return an error so we can handle it on the page
     token.error = "RefreshTokenError";
     return token;
@@ -304,7 +304,10 @@ async function refreshTokensByProviderCredentials(token: JWT) {
       refreshToken: newTokens.refreshToken,
     };
   } catch (error) {
-    console.error("Error refreshing access_token", error);
+    console.error(
+      "Error refreshing access_token (ASP.NET Core Identity)",
+      error,
+    );
     token.error = "RefreshTokenError";
     return token;
   }

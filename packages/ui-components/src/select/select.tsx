@@ -25,6 +25,7 @@ export const Select = ({
   value,
   options,
   className = "",
+  disabled = false,
   isInvalid,
   onChange,
 }: Props) => {
@@ -57,7 +58,7 @@ export const Select = ({
         isInvalid ? "is-invalid" : "",
       ].join(" ")}
     >
-      <Dropdown.Toggle className={styles.dropdownToggleBtn}>
+      <Dropdown.Toggle disabled={disabled} className={styles.dropdownToggleBtn}>
         <div
           className={[
             "d-inline-block",

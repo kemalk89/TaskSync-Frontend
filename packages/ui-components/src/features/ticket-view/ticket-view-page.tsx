@@ -1,20 +1,25 @@
 "use client";
 
+import { useContext } from "react";
 import { TicketIcon } from "../tickets/ticket-icons";
 import { TicketComments } from "../ticket-comments/ticket-comments";
 import { TicketSubtasks } from "../ticket-subtasks/ticket-subtasks";
 import { useTranslation } from "../../i18n";
 import { TextEditorReadonly } from "../../texteditor/texteditor-readonly";
 import { EditableLine } from "../../components/editable-content/editable-content";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { QueryClientContext, useMutation, useQuery } from "@tanstack/react-query";
 import { getAPI } from "@app/api";
-import { getQueryKeyFetchTicketById } from "../constants";
+import {
+  QUERY_KEY_PREFIX_FETCH_TICKETS,
+  getQueryKeyFetchTicketById,
+} from "../constants";
 import { UpdateTicketCommand } from "../../../../api/src/request.models";
 import { TextDate } from "../../text-date";
 import Link from "next/link";
 import { Badge, Breadcrumb } from "react-bootstrap";
-import { TicketStatusLabel } from "../tickets/ticket-status-label";
+import { TicketStatusSelect } from "./ticket-status-select";
 import { UserName } from "../../components/user-name/user-name";
+import { ToastContext } from "../../toast";
 import styles from "./styles.module.css";
 
 type Props = {
@@ -28,6 +33,9 @@ export const TicketViewPage = ({ ticketId }: Props) => {
     queryFn: () => getAPI().fetchTicket(ticketId),
   });
 
+  const queryClient = useContext(QueryClientContext);
+  const { newToast } = useContext(ToastContext);
+
   const {
     mutate: updateTicket,
     isPending,
@@ -37,6 +45,35 @@ export const TicketViewPage = ({ ticketId }: Props) => {
       await getAPI().patch.updateTicket(ticketId, command);
     },
     onSuccess: () => reloadTicket(),
+  });
+
+  const {
+    mutate: updateTicketStatus,
+    isPending: isStatusUpdatePending,
+  } = useMutation({
+    mutationFn: async (statusId: number) => {
+      const result = await getAPI().patch.updateTicket(ticketId, { statusId });
+
+      if (result.status === "error") {
+        throw new Error(result.message);
+      }
+    },
+    onSuccess: () => {
+      reloadTicket();
+      // Refresh ticket lists and boards, which also show the status
+      queryClient?.invalidateQueries({
+        queryKey: [QUERY_KEY_PREFIX_FETCH_TICKETS],
+      });
+      queryClient?.invalidateQueries({
+        queryKey: ["fetchActiveSprint"],
+      });
+    },
+    onError: () => {
+      newToast({
+        type: "error",
+        msg: "Beim Ändern des Ticket-Status ist ein Fehler aufgetreten.",
+      });
+    },
   });
 
   if (!ticketResult?.data) {
@@ -110,7 +147,11 @@ export const TicketViewPage = ({ ticketId }: Props) => {
           <dl className="mb-0">
             <dt>Status</dt>
             <dd className="mb-3">
-              <TicketStatusLabel ticket={ticketResult.data} />
+              <TicketStatusSelect
+                currentStatusId={ticketResult.data.Status?.id}
+                isSubmitting={isStatusUpdatePending}
+                onStatusChange={updateTicketStatus}
+              />
             </dd>
             <dt>Bearbeiter</dt>
             <dd className="mb-3">

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "react-bootstrap";
+import { Button, Form } from "react-bootstrap";
 import { TextEditor } from "../../texteditor/texteditor";
 import { getAPI } from "@app/api";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -8,7 +8,7 @@ import { TextEditorReadonly } from "../../texteditor/texteditor-readonly";
 import { UserName } from "../../components/user-name/user-name";
 import { TextDate } from "../../text-date";
 import { IconTrash } from "../../icons/icons";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { ToastContext } from "../../toast";
 import { useConfirmationModal } from "../../components/confirmation-modal";
 import { useTextEditor } from "../../texteditor/use-texteditor";
@@ -19,6 +19,7 @@ type Props = {
 
 export const TicketComments = ({ ticketId }: Props) => {
   const { newToast } = useContext(ToastContext);
+  const [isEditorVisible, setIsEditorVisible] = useState(false);
   const {
     setConfirmationModalPending,
     showConfirmationModal,
@@ -58,6 +59,8 @@ export const TicketComments = ({ ticketId }: Props) => {
       const comment = editor.getJSON();
       await saveComment(comment);
       reloadComments();
+      editor.commands.setContent("");
+      setIsEditorVisible(false);
     }
   };
 
@@ -114,17 +117,32 @@ export const TicketComments = ({ ticketId }: Props) => {
   return (
     <div>
       <div className="mb-4">
-        <TextEditor editor={editor} />
-        <div className="mt-2">
-          <Button
-            variant="primary"
-            onClick={handleSaveComment}
-            disabled={isPendingSaveComment}
-          >
-            Speichern
-          </Button>{" "}
-          <Button variant="light">Abbrechen</Button>
-        </div>
+        {!isEditorVisible ? (
+          <Form.Control
+            type="text"
+            placeholder="Einen Kommentar schreiben..."
+            onClick={() => {
+              if (editor) editor.commands.setContent("");
+              setIsEditorVisible(true);
+            }}
+          />
+        ) : (
+          <>
+            <TextEditor editor={editor} />
+            <div className="mt-2">
+              <Button
+                variant="primary"
+                onClick={handleSaveComment}
+                disabled={isPendingSaveComment}
+              >
+                Speichern
+              </Button>
+              <Button variant="light" onClick={() => setIsEditorVisible(false)}>
+                Abbrechen
+              </Button>
+            </div>
+          </>
+        )}
       </div>
       {comments?.map((comment) => (
         <div

@@ -38,3 +38,4 @@ export type {
   ConfirmationModalCallbacks,
 } from "./components/confirmation-modal";
 export { TranslationProvider, useTranslation } from "./i18n";
+export { SUPPORTED_LANGUAGES } from "./i18n/constants";

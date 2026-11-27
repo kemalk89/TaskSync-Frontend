@@ -7,14 +7,18 @@ import { TicketSubtasks } from "../ticket-subtasks/ticket-subtasks";
 import { useTranslation } from "../../i18n";
 import { TextEditorReadonly } from "../../texteditor/texteditor-readonly";
 import { EditableLine } from "../../components/editable-content/editable-content";
-import { QueryClientContext, useMutation, useQuery } from "@tanstack/react-query";
+import {
+  QueryClientContext,
+  useMutation,
+  useQuery,
+} from "@tanstack/react-query";
 import { getAPI } from "@app/api";
 import {
   QUERY_KEY_PREFIX_FETCH_TICKETS,
   getQueryKeyFetchTicketById,
 } from "../constants";
 import { UpdateTicketCommand } from "../../../../api/src/request.models";
-import { TextDate } from "../../text-date";
+import { TextDateRelative } from "../../text-date";
 import Link from "next/link";
 import { Badge, Breadcrumb } from "react-bootstrap";
 import { TicketStatusSelect } from "./ticket-status-select";
@@ -47,34 +51,34 @@ export const TicketViewPage = ({ ticketId }: Props) => {
     onSuccess: () => reloadTicket(),
   });
 
-  const {
-    mutate: updateTicketStatus,
-    isPending: isStatusUpdatePending,
-  } = useMutation({
-    mutationFn: async (statusId: number) => {
-      const result = await getAPI().patch.updateTicket(ticketId, { statusId });
+  const { mutate: updateTicketStatus, isPending: isStatusUpdatePending } =
+    useMutation({
+      mutationFn: async (statusId: number) => {
+        const result = await getAPI().patch.updateTicket(ticketId, {
+          statusId,
+        });
 
-      if (result.status === "error") {
-        throw new Error(result.message);
-      }
-    },
-    onSuccess: () => {
-      reloadTicket();
-      // Refresh ticket lists and boards, which also show the status
-      queryClient?.invalidateQueries({
-        queryKey: [QUERY_KEY_PREFIX_FETCH_TICKETS],
-      });
-      queryClient?.invalidateQueries({
-        queryKey: ["fetchActiveSprint"],
-      });
-    },
-    onError: () => {
-      newToast({
-        type: "error",
-        msg: "Beim Ändern des Ticket-Status ist ein Fehler aufgetreten.",
-      });
-    },
-  });
+        if (result.status === "error") {
+          throw new Error(result.message);
+        }
+      },
+      onSuccess: () => {
+        reloadTicket();
+        // Refresh ticket lists and boards, which also show the status
+        queryClient?.invalidateQueries({
+          queryKey: [QUERY_KEY_PREFIX_FETCH_TICKETS],
+        });
+        queryClient?.invalidateQueries({
+          queryKey: ["fetchActiveSprint"],
+        });
+      },
+      onError: () => {
+        newToast({
+          type: "error",
+          msg: "Beim Ändern des Ticket-Status ist ein Fehler aufgetreten.",
+        });
+      },
+    });
 
   if (!ticketResult?.data) {
     return null;
@@ -167,7 +171,7 @@ export const TicketViewPage = ({ ticketId }: Props) => {
             </dd>
             <dt>Erstellt am</dt>
             <dd className="mb-0">
-              <TextDate date={ticketResult.data.createdDate} />
+              <TextDateRelative date={ticketResult.data.createdDate} />
             </dd>
           </dl>
         </aside>

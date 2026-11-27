@@ -1,7 +1,7 @@
 import { ProjectResponse } from "@app/api";
 import { TextEditorReadonly } from "../../texteditor/texteditor-readonly";
 import { useFetchProjectById, useUpdateProject } from "../project-hooks";
-import { TextDate } from "../../text-date";
+import { TextDateRelative } from "../../text-date";
 
 type Props = {
   project?: ProjectResponse;
@@ -21,8 +21,8 @@ export const ProjectInfo = ({ project }: Props) => {
   return projectResult?.data ? (
     <>
       <p>
-        erstellt von {projectResult?.data?.createdBy?.username}, am{" "}
-        <TextDate date={projectResult?.data?.createdDate} />
+        erstellt von {projectResult?.data?.createdBy?.username},{" "}
+        <TextDateRelative date={projectResult?.data?.createdDate} />
       </p>
       <h3>Beschreibung</h3>
       <TextEditorReadonly

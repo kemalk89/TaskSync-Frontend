@@ -75,6 +75,9 @@ export const useTranslation = () => {
 
       return path;
     },
+    /**
+     * Returns current language, like "de" or "en".
+     */
     currentLanguage: context.currentLng,
     changeLanguage: (newLng: string, dictionary: Record<string, unknown>) => {
       if (context) {

@@ -6,7 +6,7 @@ import { getAPI } from "@app/api";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { TextEditorReadonly } from "../../texteditor/texteditor-readonly";
 import { UserName } from "../../components/user-name/user-name";
-import { TextDate } from "../../text-date";
+import { TextDateRelative } from "../../text-date";
 import { IconTrash } from "../../icons/icons";
 import { useContext, useState } from "react";
 import { ToastContext } from "../../toast";
@@ -153,7 +153,7 @@ export const TicketComments = ({ ticketId }: Props) => {
         >
           <div className="d-flex align-items-center gap-2 mb-2">
             <UserName user={comment.createdBy} />
-            <TextDate date={comment.createdDate} />
+            <TextDateRelative date={comment.createdDate} />
           </div>
 
           {comment.isDeleted ? (

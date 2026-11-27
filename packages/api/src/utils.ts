@@ -8,7 +8,6 @@ export const tryJson = async (response: Response) => {
     const json = await response.json();
     return json;
   } catch {
-    console.info("Could not parse response body text as JSON");
     return text;
   }
 };

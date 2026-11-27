@@ -1,15 +1,13 @@
 import "server-only";
 
 import { cookies } from "next/headers";
+import { SUPPORTED_LANGUAGES } from "@app/ui-components";
 
 const defaultLanguage = "en";
 export const getDefaultLanguage = async (): Promise<Locale> => defaultLanguage;
 
-export const getSupportedLanguages = async (): Promise<Locale[]> => [
-  "de",
-  "en",
-  "tr",
-];
+export const getSupportedLanguages = async (): Promise<Locale[]> =>
+  SUPPORTED_LANGUAGES as Array<"de" | "en" | "tr">;
 
 const dictionaries = {
   de: () =>

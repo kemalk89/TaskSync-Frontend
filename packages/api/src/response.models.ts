@@ -5,6 +5,7 @@ export interface UserResponse {
   picture: string;
   externalSource?: string;
   selectedLanguage?: string;
+  roles?: string[];
   createdDate: string;
   modifiedDate?: string;
 }

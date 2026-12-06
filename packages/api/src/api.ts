@@ -456,10 +456,11 @@ export const getAPI = () => {
         `${getBaseUrl()}${getContext()}/user?pageNumber=${pageNumber}&pageSize=${pageSize}`,
       );
     },
-    fetchCurrentUser: async (): Promise<
-      ApiResponse<ResultResponse<UserResponse>>
-    > => {
-      return get(`${getBaseUrl()}${getContext()}/user/current-user`, headers);
+    fetchCurrentUser: async (): Promise<ApiResponse<UserResponse>> => {
+      return get(
+        `${getBaseUrl()}${getContext()}/v1/users/current-user`,
+        headers,
+      );
     },
     /**
      * Should be called from server-side only after first login with external IDP

@@ -313,40 +313,29 @@ async function refreshTokensByProviderCredentials(token: JWT) {
   }
 }
 
-async function fetchUserProfile(
-  accessToken: string,
-): Promise<{ id: string; username?: string; email?: string } | null> {
-  try {
-    const response = await fetch(
-      `${envServiceTaskSync}/api/user/current-user`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      },
-    );
+async function fetchUserProfile(accessToken: string) {
+  const result = await getAPI()
+    .enableServerMode()
+    .setBaseUrl(envServiceTaskSync as string)
+    .setHeaders({
+      Authorization: `Bearer ${accessToken}`,
+    })
+    .fetchCurrentUser();
 
-    if (!response.ok) {
-      return null;
-    }
-
-    const result = (await response.json()) as {
-      value?: { id: string; username?: string; email?: string };
-    };
-
-    return result.value ?? null;
-  } catch (error) {
-    console.error("Could not fetch user profile", error);
+  if (result.status === "error") {
+    console.error("Could not fetch user profile", result.message);
     return null;
   }
+
+  return result.data ?? null;
 }
 
 /**
  * This method should be called after login to init current users selected language.
  */
 async function initUsersSelectedLanguage(accessToken: string): Promise<Locale> {
-  const currentUsersSelectedLanguage =
-    await getCurrentUsersSelectedLanguage(accessToken);
+  const currentUser = await fetchUserProfile(accessToken);
+  const currentUsersSelectedLanguage = currentUser?.selectedLanguage as Locale;
   if (currentUsersSelectedLanguage) {
     return currentUsersSelectedLanguage;
   }
@@ -366,7 +355,7 @@ async function initUsersSelectedLanguage(accessToken: string): Promise<Locale> {
 
   const result = await getAPI()
     .enableServerMode()
-    .setBaseUrl(process.env.SERVICE_TASKSYNC as string)
+    .setBaseUrl(envServiceTaskSync as string)
     .setHeaders({
       Authorization: `Bearer ${accessToken}`,
     })
@@ -382,28 +371,6 @@ async function initUsersSelectedLanguage(accessToken: string): Promise<Locale> {
   }
 
   return language as Locale;
-}
-
-async function getCurrentUsersSelectedLanguage(
-  accessToken: string,
-): Promise<Locale | null> {
-  const currentUser = await getAPI()
-    .enableServerMode()
-    .setBaseUrl(process.env.SERVICE_TASKSYNC as string)
-    .setHeaders({
-      Authorization: `Bearer ${accessToken}`,
-    })
-    .fetchCurrentUser();
-
-  if (currentUser.status === "error") {
-    return null;
-  }
-
-  if (currentUser.data && currentUser.data.value.selectedLanguage) {
-    return currentUser.data.value.selectedLanguage as Locale;
-  }
-
-  return null;
 }
 
 function isAccessTokenExpired(token: JWT) {

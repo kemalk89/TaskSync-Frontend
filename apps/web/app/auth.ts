@@ -18,7 +18,6 @@ declare module "@auth/core/jwt" {
 
 declare module "next-auth" {
   interface Session {
-    accessToken?: string;
     error?: "RefreshTokenError";
   }
 }

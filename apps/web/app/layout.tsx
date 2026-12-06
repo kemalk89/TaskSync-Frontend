@@ -7,6 +7,7 @@ import "./globals.scss";
 import { Providers } from "./providers";
 import { ToastContainer } from "@app/ui-components";
 import { getDictionary, getCurrentLanguage } from "./dictionaries";
+import { fetchCurrentUserRoles } from "./page-utils";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -29,11 +30,16 @@ export default async function RootLayout({
 }>) {
   const currentLanguage = await getCurrentLanguage();
   const dictionary = await getDictionary(currentLanguage);
+  const roles = await fetchCurrentUserRoles();
 
   return (
     <html lang={currentLanguage}>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <Providers dictionary={dictionary} currentLng={currentLanguage}>
+        <Providers
+          dictionary={dictionary}
+          currentLng={currentLanguage}
+          currentUserRoles={roles}
+        >
           <ToastContainer />
           <NavMenu />
           <Container fluid="xl" style={{ paddingTop: 8 }}>

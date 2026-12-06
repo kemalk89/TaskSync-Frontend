@@ -1,4 +1,6 @@
-import { Api, ApiResponse, getAPI } from "@app/api";
+import "server-only";
+
+import { Api, ApiResponse, getAPI, UserResponse } from "@app/api";
 import { getSessionJwtPayload } from "./shared/getSessionJwtPayload";
 
 /**
@@ -47,4 +49,24 @@ export async function fetchDataById<T>(
     data: data as T,
     statusCode: response.statusCode,
   };
+}
+
+/**
+ * App Router Pages can call this function to get current user roles.
+ * Note, roles are upper case like for example ADMIN.
+ */
+export async function fetchCurrentUserRoles() {
+  const result = await fetchDataById<UserResponse>((api) =>
+    api.fetchCurrentUser(),
+  );
+
+  return result.data?.roles?.map((role) => role.toUpperCase()) ?? [];
+}
+
+/**
+ * App Router Pages can call this function to find out whether authenticated user is an admin.
+ */
+export async function isCurrentUserAdmin() {
+  const roles = await fetchCurrentUserRoles();
+  return roles.includes("ADMIN");
 }

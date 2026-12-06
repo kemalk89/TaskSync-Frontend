@@ -14,11 +14,13 @@ import Image from "next/image";
 import { NewTicketDialog, useTranslation } from "@app/ui-components";
 import { SignOut } from "./sign-out";
 import { useSession } from "next-auth/react";
+import { useCurrentUserRoles } from "../../../../packages/ui-components/src/context/CurrentUserRolesContext";
 
 export const NavbarContent = () => {
   const { data: session } = useSession();
-
   const { t } = useTranslation();
+  const { isCurrentUserAdmin } = useCurrentUserRoles();
+
   return (
     <>
       <Navbar
@@ -43,9 +45,12 @@ export const NavbarContent = () => {
                 {t("navbar.tickets")}
               </NavLink>
 
-              <NavLink as={Link} href="/users">
-                {t("navbar.users")}
-              </NavLink>
+              {isCurrentUserAdmin() && (
+                <NavLink as={Link} href="admin/users">
+                  {t("navbar.users")}
+                </NavLink>
+              )}
+
               <div className="px-3"></div>
               <NewTicketDialog />
             </Nav>

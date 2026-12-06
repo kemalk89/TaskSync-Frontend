@@ -5,6 +5,7 @@ import {
   ToastMessage,
   ConfirmationModalProvider,
   TranslationProvider,
+  CurrentUserRolesContext,
 } from "@app/ui-components";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { PropsWithChildren, useCallback, useState } from "react";
@@ -18,9 +19,11 @@ export const Providers = ({
   children,
   dictionary,
   currentLng,
+  currentUserRoles,
 }: PropsWithChildren & {
   dictionary: Record<string, unknown>;
   currentLng: Locale;
+  currentUserRoles: string[];
 }) => {
   const [toastMessages, setToastMessages] = useState<ToastMessage[]>([]);
 
@@ -39,22 +42,24 @@ export const Providers = ({
 
   return (
     <SessionProvider>
-      <TranslationProvider
-        currentLng={currentLng}
-        initialDictionary={dictionary}
-      >
-        <QueryClientProvider client={queryClient}>
-          <ToastContext
-            value={{
-              toastMessages,
-              newToast,
-              removeToast,
-            }}
-          >
-            <ConfirmationModalProvider>{children}</ConfirmationModalProvider>
-          </ToastContext>
-        </QueryClientProvider>
-      </TranslationProvider>
+      <CurrentUserRolesContext value={{ roles: currentUserRoles }}>
+        <TranslationProvider
+          currentLng={currentLng}
+          initialDictionary={dictionary}
+        >
+          <QueryClientProvider client={queryClient}>
+            <ToastContext
+              value={{
+                toastMessages,
+                newToast,
+                removeToast,
+              }}
+            >
+              <ConfirmationModalProvider>{children}</ConfirmationModalProvider>
+            </ToastContext>
+          </QueryClientProvider>
+        </TranslationProvider>
+      </CurrentUserRolesContext>
     </SessionProvider>
   );
 };

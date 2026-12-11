@@ -54,7 +54,7 @@ export const LoginPage = () => {
         </Formik>
 
         <div className="mt-3">
-          <Link href="/user/onboarding">Create a new account</Link>
+          <Link href="/onboarding">Create a new account</Link>
         </div>
 
         <hr></hr>

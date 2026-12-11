@@ -468,6 +468,13 @@ export const getAPI = () => {
     syncExternalUser: async (): Promise<ApiResponse<void>> => {
       return post(`${getBaseUrl()}/api/user/external`, {}, headers);
     },
+    onboarding: {
+      start: async (email: string): Promise<ApiResponse<boolean>> => {
+        return post(`${getBaseUrl()}${getContext()}/v1/onboarding/code`, {
+          email,
+        });
+      },
+    },
   };
 };
 

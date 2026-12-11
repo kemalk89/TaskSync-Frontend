@@ -2,7 +2,7 @@ import { type NextRequest } from "next/server";
 import { envServiceTaskSync } from "../../../environment-variables";
 import { getSessionJwtPayload } from "../../../shared/getSessionJwtPayload";
 
-const allowAnonymous = ["/api/v1/onboarding/code"];
+const allowAnonymous = ["/api/v1/onboarding"];
 
 function getApiPath(slug: string | string[]) {
   return "/api/" + (Array.isArray(slug) ? slug.join("/") : slug);

@@ -2,8 +2,15 @@ import { useFormikContext } from "formik";
 import { Button, Form, FormControl, FormGroup } from "react-bootstrap";
 
 export const OnboardingForm = () => {
-  const { values, errors, touched, handleSubmit, handleChange, handleBlur } =
-    useFormikContext<OnboardingFormValues>();
+  const {
+    values,
+    errors,
+    touched,
+    handleSubmit,
+    handleChange,
+    handleBlur,
+    isSubmitting,
+  } = useFormikContext<OnboardingFormValues>();
 
   return (
     <Form onSubmit={handleSubmit}>
@@ -21,7 +28,9 @@ export const OnboardingForm = () => {
           {touched.email && errors.email}
         </FormControl.Feedback>
       </FormGroup>
-      <Button type="submit">Starten</Button>
+      <Button disabled={isSubmitting} type="submit">
+        Starten
+      </Button>
     </Form>
   );
 };

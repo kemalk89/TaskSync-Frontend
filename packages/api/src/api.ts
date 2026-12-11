@@ -37,10 +37,11 @@ const patch = async <T>(
   });
 
   if (!res.ok) {
+    var textData = await res.text();
     return {
       status: "error",
       statusCode: res.status,
-      message: `Network error on URL ${url}: ${res.status}.`,
+      message: textData ?? `Network error on URL ${url}: ${res.status}.`,
     };
   }
 
@@ -68,10 +69,11 @@ const post = async <T>(
     });
 
     if (!res.ok) {
+      var textData = await res.text();
       return {
         status: "error",
         statusCode: res.status,
-        message: `Network error on URL ${url}: ${res.status}.`,
+        message: textData ?? `Network error on URL ${url}: ${res.status}.`,
       };
     }
 
@@ -105,11 +107,11 @@ const get = async <T>(
     });
 
     if (!res.ok) {
-      const errorText = await res.text();
+      var textData = await res.text();
       return {
         status: "error",
         statusCode: res.status,
-        message: errorText ?? `Network error on URL ${url}: ${res.status}.`,
+        message: textData ?? `Network error on URL ${url}: ${res.status}.`,
       };
     }
 
@@ -137,10 +139,11 @@ const remove = async (url: string, headers: Record<string, string> = {}) => {
   });
 
   if (!res.ok) {
+    var textData = await res.text();
     return {
       status: "error",
       statusCode: res.status,
-      message: `Network error on URL ${url}: ${res.status}.`,
+      message: textData ?? `Network error on URL ${url}: ${res.status}.`,
     };
   }
 
@@ -470,7 +473,7 @@ export const getAPI = () => {
     },
     onboarding: {
       start: async (email: string): Promise<ApiResponse<boolean>> => {
-        return post(`${getBaseUrl()}${getContext()}/v1/onboarding/code`, {
+        return post(`${getBaseUrl()}${getContext()}/v1/onboarding`, {
           email,
         });
       },

@@ -477,6 +477,15 @@ export const getAPI = () => {
           email,
         });
       },
+      verify: async (
+        email: string,
+        code: string,
+      ): Promise<ApiResponse<boolean>> => {
+        return post(`${getBaseUrl()}${getContext()}/v1/onboarding/verify`, {
+          email,
+          code,
+        });
+      },
     },
   };
 };

@@ -1,7 +1,9 @@
 "use client";
 
-import { Button } from "react-bootstrap";
+import { Button, FormControl } from "react-bootstrap";
 import { useStartOnboarding } from "./useStartOnboarding";
+
+import styles from "./EnterEmailVerificationCodeForm.module.css";
 
 export const EnterEmailVerificationCodeForm = ({
   email,
@@ -11,17 +13,24 @@ export const EnterEmailVerificationCodeForm = ({
   const startOnboarding = useStartOnboarding();
 
   return (
-    <div>
-      <h2>Verify your email</h2>
+    <div className="card p-4">
+      <h2 className="text-center">Verify your email</h2>
       <div>
         Open your email inbox ({email}) and enter the verification code:
       </div>
-      <div>
-        <input />
+      <div className="d-flex justify-content-center mt-4">
+        <FormControl className={styles.codeInput} />
+        <FormControl className={styles.codeInput} />
+        <FormControl className={styles.codeInput} />
+        <FormControl className={styles.codeInput} />
+        <FormControl className={styles.codeInput} />
+        <FormControl className={styles.codeInput} />
       </div>
-      <Button type="submit">Submit Code</Button>
+      <div className="d-flex justify-content-center mt-2">
+        <Button type="submit">Submit Code</Button>
+      </div>
 
-      <div>
+      <div className="d-flex justify-content-center align-items-center mt-4">
         Didn't receive an email?{" "}
         <Button
           variant="link"

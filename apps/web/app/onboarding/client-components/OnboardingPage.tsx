@@ -16,7 +16,7 @@ export const OnboardingPage = () => {
 
   const renderOnboardingView = () => {
     return (
-      <div>
+      <div className="card p-4">
         <h2>Los geht's</h2>
         <Formik<OnboardingFormValues>
           initialValues={{ email: "" }}

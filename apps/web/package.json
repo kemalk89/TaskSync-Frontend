@@ -13,6 +13,7 @@
   "dependencies": {
     "@app/api": "*",
     "@app/ui-components": "*",
+    "@app/ui-lib": "*",
     "@app/utils": "*",
     "@auth0/auth0-react": "2.16.2",
     "@tanstack/react-query": "5.82.0",

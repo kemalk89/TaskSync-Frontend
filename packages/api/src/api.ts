@@ -481,10 +481,13 @@ export const getAPI = () => {
         email: string,
         code: string,
       ): Promise<ApiResponse<boolean>> => {
-        return post(`${getBaseUrl()}${getContext()}/v1/onboarding/verify`, {
-          email,
-          code,
-        });
+        return post(
+          `${getBaseUrl()}${getContext()}/v1/onboarding/code-verification`,
+          {
+            email,
+            code,
+          },
+        );
       },
     },
   };

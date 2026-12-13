@@ -2,7 +2,11 @@ import { type NextRequest } from "next/server";
 import { envServiceTaskSync } from "../../../environment-variables";
 import { getSessionJwtPayload } from "../../../shared/getSessionJwtPayload";
 
-const allowAnonymous = ["/api/v1/onboarding", "/api/v1/onboarding/verify"];
+const allowAnonymous = [
+  "/api/v1/onboarding",
+  "/api/v1/onboarding/code-verification",
+  "/api/v1/onboarding/verification-code",
+];
 
 function getApiPath(slug: string | string[]) {
   return "/api/" + (Array.isArray(slug) ? slug.join("/") : slug);
@@ -112,22 +116,25 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ slug: string[] }> },
 ) {
+  const slug = (await params).slug;
   const sessionJwtPayload = await getSessionJwtPayload();
-  if (!sessionJwtPayload?.accessToken) {
-    return new Response("Unauthorized", {
-      status: 401,
-    });
+
+  const requiresAuth = allowAnonymous.indexOf(getApiPath(slug)) === -1;
+  if (requiresAuth) {
+    if (!sessionJwtPayload?.accessToken) {
+      return new Response("Unauthorized", {
+        status: 401,
+      });
+    }
   }
 
-  const parts = (await params).slug;
-  const slug = parts.join("/");
   const searchParams = request.nextUrl.searchParams.toString();
   const endpoint = buildEndpoint(searchParams, slug);
 
   const res = await fetch(endpoint, {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${sessionJwtPayload.accessToken}`,
+      Authorization: `Bearer ${sessionJwtPayload?.accessToken}`,
     },
   });
 

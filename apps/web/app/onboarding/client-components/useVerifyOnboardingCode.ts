@@ -17,6 +17,11 @@ export const useVerifyOnboardingCode = () => {
             msg: "The code is invalid or has expired. Please try again or request a new one.",
             type: "error",
           });
+        } else if (response.message === "EMAIL_VERIFICATION_CODE_INVALID") {
+          newToast({
+            msg: "The code is invalid or has expired. Please try again or request a new one.",
+            type: "error",
+          });
         } else {
           newToast({
             msg: "Something went wrong while verifying your code. Please try again later.",

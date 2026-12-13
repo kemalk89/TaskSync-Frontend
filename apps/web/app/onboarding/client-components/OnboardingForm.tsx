@@ -28,7 +28,7 @@ export const OnboardingForm = () => {
           {touched.email && errors.email}
         </FormControl.Feedback>
       </FormGroup>
-      <Button disabled={isSubmitting} type="submit">
+      <Button disabled={isSubmitting} type="submit" className="w-100">
         Starten
       </Button>
     </Form>

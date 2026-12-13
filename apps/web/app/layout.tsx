@@ -3,11 +3,12 @@ import localFont from "next/font/local";
 import { NavMenu } from "./components/nav-menu";
 import { Container } from "react-bootstrap";
 
-import "./globals.scss";
 import { Providers } from "./providers";
 import { ToastContainer } from "@app/ui-components";
 import { getDictionary, getCurrentLanguage } from "./dictionaries";
 import { fetchCurrentUserRoles } from "./page-utils";
+
+import "./globals.scss";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",

@@ -46,7 +46,9 @@ export const LoginForm = () => {
           <Link href="/user/forgot-password">Forgot password?</Link>
         </div>
       </FormGroup>
-      <Button type="submit">Login</Button>
+      <Button type="submit" className="w-100">
+        Login
+      </Button>
     </Form>
   );
 };

@@ -40,3 +40,4 @@ export type {
 export { TranslationProvider, useTranslation } from "./i18n";
 export { SUPPORTED_LANGUAGES } from "./i18n/constants";
 export { CurrentUserRolesContext } from "./context/CurrentUserRolesContext";
+export { InfoAlert } from "./alerts/InfoAlert";

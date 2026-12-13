@@ -1,47 +1,96 @@
 "use client";
 
-import { FormEvent, useState } from "react";
 import { Button, Form } from "react-bootstrap";
+import { Formik, useFormikContext } from "formik";
 import { SixDigitCodeInput } from "@app/ui-lib";
 import { useStartOnboarding } from "./useStartOnboarding";
 import { useVerifyOnboardingCode } from "./useVerifyOnboardingCode";
+import { useContext } from "react";
+import { ToastContext } from "@app/ui-components";
+
+const CODE_LENGTH = 6;
 
 export const EnterEmailVerificationCodeForm = ({
   email,
+  onVerified,
 }: {
   email: string;
+  onVerified: () => void;
 }) => {
-  const startOnboarding = useStartOnboarding();
   const verifyOnboardingCode = useVerifyOnboardingCode();
-  const [code, setCode] = useState("");
-  const isCodeComplete = code.length === 6;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  return (
+    <div className="card p-4">
+      <h2 className="text-center">Verify your email</h2>
+      <div className="mt-4">
+        Open your email inbox ({email}) and enter the verification code:
+      </div>
+      <Formik<EnterEmailVerificationCodeFormValues>
+        initialValues={{ code: "" }}
+        validate={(values) => {
+          const errors: Partial<EnterEmailVerificationCodeFormValues> = {};
+          if (!values.code) {
+            errors.code = "Required";
+          } else if (values.code.length < CODE_LENGTH) {
+            errors.code = "The verification code is incomplete";
+          }
+          return errors;
+        }}
+        onSubmit={(values, { setSubmitting }) => {
+          verifyOnboardingCode.mutate(
+            { email, code: values.code },
+            {
+              onSuccess: (response) => {
+                if (response.status === "success") {
+                  onVerified();
+                }
+              },
+              onSettled: () => {
+                setSubmitting(false);
+              },
+            },
+          );
+        }}
+      >
+        <EnterEmailVerificationCodeFields email={email} />
+      </Formik>
+    </div>
+  );
+};
 
-    if (!isCodeComplete || verifyOnboardingCode.isPending) {
-      return;
-    }
+const EnterEmailVerificationCodeFields = ({ email }: { email: string }) => {
+  const startOnboarding = useStartOnboarding();
+  const { newToast } = useContext(ToastContext);
+  const { values, errors, touched, handleSubmit, setFieldValue, isSubmitting } =
+    useFormikContext<EnterEmailVerificationCodeFormValues>();
 
-    verifyOnboardingCode.mutate({ email, code });
+  const resendEmail = () => {
+    startOnboarding.mutate(email, {
+      onSuccess(response) {
+        if (response.status === "success") {
+          newToast({
+            msg: `Ein neuer Code wurde geschickt an ${email}. Bitte Email Postfach überprüfen.`,
+            type: "success",
+          });
+        }
+      },
+    });
   };
 
   return (
-    <Form className="card p-4" onSubmit={handleSubmit}>
-      <h2 className="text-center">Verify your email</h2>
-      <div>
-        Open your email inbox ({email}) and enter the verification code:
-      </div>
+    <Form onSubmit={handleSubmit}>
       <SixDigitCodeInput
-        value={code}
-        onChange={setCode}
-        disabled={verifyOnboardingCode.isPending}
+        value={values.code}
+        onChange={(code) => setFieldValue("code", code)}
+        disabled={isSubmitting}
       />
+      {touched.code && errors.code && (
+        <div className="invalid-feedback d-block text-center">
+          {errors.code}
+        </div>
+      )}
       <div className="d-flex justify-content-center mt-2">
-        <Button
-          type="submit"
-          disabled={!isCodeComplete || verifyOnboardingCode.isPending}
-        >
+        <Button type="submit" className="w-100" disabled={isSubmitting}>
           Submit Code
         </Button>
       </div>
@@ -52,11 +101,15 @@ export const EnterEmailVerificationCodeForm = ({
           type="button"
           variant="link"
           disabled={startOnboarding.isPending}
-          onClick={() => startOnboarding.mutate(email)}
+          onClick={resendEmail}
         >
           Resend email
         </Button>
       </div>
     </Form>
   );
+};
+
+export type EnterEmailVerificationCodeFormValues = {
+  code: string;
 };

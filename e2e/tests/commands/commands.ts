@@ -1,7 +1,7 @@
 import { expect, test, Page } from "@playwright/test";
 
 export async function loginCommand(page: Page) {
-  await page.getByRole("button", { name: "Login mit Auth0" }).click();
+  await page.getByRole("button", { name: "Auth0" }).click();
 }
 
 export async function selectDropdownOption(

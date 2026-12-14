@@ -20,8 +20,7 @@ export const EnterEmailVerificationCodeForm = ({
   const verifyOnboardingCode = useVerifyOnboardingCode();
 
   return (
-    <div className="card p-4">
-      <h2 className="text-center">Verify your email</h2>
+    <>
       <div className="mt-4">
         Open your email inbox ({email}) and enter the verification code:
       </div>
@@ -54,7 +53,7 @@ export const EnterEmailVerificationCodeForm = ({
       >
         <EnterEmailVerificationCodeFields email={email} />
       </Formik>
-    </div>
+    </>
   );
 };
 

@@ -70,29 +70,27 @@ const validatePassword = (password: string): string | undefined => {
 
 export const EnterPasswordForm = ({ email }: { email: string }) => {
   return (
-    <div className="card p-4">
-      <Formik<EnterPasswordFormValues>
-        initialValues={{ password: "" }}
-        validate={(values) => {
-          const errors: Partial<EnterPasswordFormValues> = {};
-          if (!values.password) {
-            errors.password = "Required";
-          } else {
-            errors.password = validatePassword(values.password);
-          }
-          return errors;
-        }}
-        onSubmit={(values, { setSubmitting }) => {
-          setSubmitting(true);
+    <Formik<EnterPasswordFormValues>
+      initialValues={{ password: "" }}
+      validate={(values) => {
+        const errors: Partial<EnterPasswordFormValues> = {};
+        if (!values.password) {
+          errors.password = "Required";
+        } else {
+          errors.password = validatePassword(values.password);
+        }
+        return errors;
+      }}
+      onSubmit={(values, { setSubmitting }) => {
+        setSubmitting(true);
 
-          // TODO: Call backend to set the password and complete the onboarding
-          console.log("Set password", { email, values });
-          setSubmitting(false);
-        }}
-      >
-        <EnterPasswordFields />
-      </Formik>
-    </div>
+        // TODO: Call backend to set the password and complete the onboarding
+        console.log("Set password", { email, values });
+        setSubmitting(false);
+      }}
+    >
+      <EnterPasswordFields />
+    </Formik>
   );
 };
 
@@ -110,8 +108,6 @@ const EnterPasswordFields = () => {
 
   return (
     <Form onSubmit={handleSubmit}>
-      <h2 className="text-center">Set your password</h2>
-
       <FormGroup className="mb-3 mt-4">
         <InputGroup hasValidation>
           <FormControl

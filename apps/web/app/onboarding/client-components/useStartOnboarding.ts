@@ -17,6 +17,11 @@ export const useStartOnboarding = () => {
             msg: "You've requested too many codes. Please wait a moment.",
             type: "error",
           });
+        } else if (response.message === "USER_ALREADY_EXISTS") {
+          newToast({
+            msg: "This account is already registered. Please go to login.",
+            type: "error",
+          });
         } else {
           newToast({
             msg: "Something went wrong in the onboarding process. Please try again later.",

@@ -10,6 +10,7 @@ import {
   InputGroup,
 } from "react-bootstrap";
 import { InfoAlert } from "@app/ui-components";
+import { useRegisterUser } from "./useRegisterUser";
 
 const MIN_PASSWORD_LENGTH = 8;
 
@@ -51,6 +52,9 @@ const PASSWORD_REQUIREMENTS: PasswordRequirement[] = [
  * the password requirements, otherwise `undefined`.
  */
 const validatePassword = (password: string): string | undefined => {
+  if (!password) {
+    return "Required";
+  }
   if (password.length < MIN_PASSWORD_LENGTH) {
     return "Password has not enough complexity";
   }
@@ -68,32 +72,6 @@ const validatePassword = (password: string): string | undefined => {
   }
 };
 
-export const EnterPasswordForm = ({ email }: { email: string }) => {
-  return (
-    <Formik<EnterPasswordFormValues>
-      initialValues={{ password: "" }}
-      validate={(values) => {
-        const errors: Partial<EnterPasswordFormValues> = {};
-        if (!values.password) {
-          errors.password = "Required";
-        } else {
-          errors.password = validatePassword(values.password);
-        }
-        return errors;
-      }}
-      onSubmit={(values, { setSubmitting }) => {
-        setSubmitting(true);
-
-        // TODO: Call backend to set the password and complete the onboarding
-        console.log("Set password", { email, values });
-        setSubmitting(false);
-      }}
-    >
-      <EnterPasswordFields />
-    </Formik>
-  );
-};
-
 const EnterPasswordFields = () => {
   const [showPassword, setShowPassword] = useState(false);
   const {
@@ -104,7 +82,8 @@ const EnterPasswordFields = () => {
     handleChange,
     handleBlur,
     isSubmitting,
-  } = useFormikContext<EnterPasswordFormValues>();
+    isValid,
+  } = useFormikContext<FormValues>();
 
   return (
     <Form onSubmit={handleSubmit}>
@@ -119,6 +98,7 @@ const EnterPasswordFields = () => {
             onBlur={handleBlur}
             isInvalid={touched.password && !!errors.password}
             placeholder="Password"
+            autoComplete="new-password"
           />
           <Button
             type="button"
@@ -156,11 +136,9 @@ const EnterPasswordFields = () => {
         })}
       </ul>
 
-      <div className="d-flex justify-content-center">
-        <Button disabled={isSubmitting} type="submit" className="w-100">
-          Continue
-        </Button>
-      </div>
+      <Button disabled={isSubmitting} type="submit" className="w-100">
+        Continue
+      </Button>
 
       <div className="mt-2">
         <InfoAlert text='Mit einem Klick auf "Weiter" wird ein Account angelegt.' />
@@ -169,6 +147,47 @@ const EnterPasswordFields = () => {
   );
 };
 
-export type EnterPasswordFormValues = {
+type FormValues = {
   password: string;
+};
+
+export const EnterPasswordForm = ({
+  email,
+  onSubmitted,
+}: {
+  email: string;
+  onSubmitted: (password: string) => void;
+}) => {
+  const registerUser = useRegisterUser();
+
+  return (
+    <Formik<FormValues>
+      initialValues={{ password: "" }}
+      validate={(values) => {
+        const errors: Partial<FormValues> = {};
+        const validationResult = validatePassword(values.password);
+        if (validationResult) {
+          errors.password = validationResult;
+        }
+        return errors;
+      }}
+      onSubmit={(values, { setSubmitting }) => {
+        setSubmitting(true);
+
+        registerUser.mutate(
+          { email, password: values.password },
+          {
+            onSettled: () => setSubmitting(false),
+            onSuccess: async (response) => {
+              if (response.status === "success") {
+                onSubmitted(values.password);
+              }
+            },
+          },
+        );
+      }}
+    >
+      <EnterPasswordFields />
+    </Formik>
+  );
 };

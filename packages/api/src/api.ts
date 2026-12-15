@@ -489,6 +489,15 @@ export const getAPI = () => {
           },
         );
       },
+      register: async (
+        email: string,
+        password: string,
+      ): Promise<ApiResponse<boolean>> => {
+        return post(`/user/signup/submit`, {
+          email,
+          password,
+        });
+      },
     },
   };
 };

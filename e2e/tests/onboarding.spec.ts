@@ -15,7 +15,24 @@ test("New user onboarding", async ({ page, request }) => {
   await page.getByPlaceholder("Email Adresse eingeben").fill(email);
   await page.getByRole("button", { name: "Starten" }).click();
 
-  // this endpoint is only available in development environment!
+  // fetch email verification code (this endpoint is only available in development environment!)
+  await expect
+    .poll(
+      async () => {
+        // this endpoint is only available in development environment!
+        const response = await request.get(
+          "/api/backend/v1/onboarding/verification-code",
+        );
+        return response.status();
+      },
+      {
+        message: "Make sure API eventually succeeds",
+        // Poll for 10 seconds
+        timeout: 10000,
+      },
+    )
+    .toBe(200);
+
   const codeResponse = await (
     await request.get("/api/backend/v1/onboarding/verification-code")
   ).json();
@@ -33,6 +50,10 @@ test("New user onboarding", async ({ page, request }) => {
 
   // At this moment user should be logged in so we should be able to see the email address in the UI
   await expect(page.getByText(email)).toBeVisible();
+
+  const workspaceName = "E2E Test Workspace";
+  await page.locator('input[name="workspaceName"]').fill(workspaceName);
+  await page.getByRole("button", { name: "Weiter" }).click();
 
   const projectName = "E2E Test Project " + salt;
   await page.locator('input[name="projectName"]').fill(projectName);

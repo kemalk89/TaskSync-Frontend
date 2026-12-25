@@ -1,6 +1,6 @@
 import { InfoAlert } from "@app/ui-components";
 import { Formik } from "formik";
-import { Button, Form, FormControl, InputGroup } from "react-bootstrap";
+import { Button, Form, FormControl } from "react-bootstrap";
 import { useCreateProject } from "../../../../../packages/ui-components/src/features/project-hooks";
 
 type FormValues = {

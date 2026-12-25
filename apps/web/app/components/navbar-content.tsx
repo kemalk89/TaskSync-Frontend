@@ -37,6 +37,10 @@ export const NavbarContent = () => {
 
           <NavbarCollapse id="basic-navbar-nav">
             <Nav className="me-auto">
+              <NavLink as={Link} href="/workspaces">
+                {t("navbar.workspaces")}
+              </NavLink>
+
               <NavLink as={Link} href="/projects">
                 {t("navbar.projects")}
               </NavLink>

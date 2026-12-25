@@ -2,6 +2,7 @@ import "server-only";
 
 import { Api, ApiResponse, getAPI, UserResponse } from "@app/api";
 import { getSessionJwtPayload } from "./shared/getSessionJwtPayload";
+import { envServiceTaskSync } from "./environment-variables";
 
 /**
  * App Router Pages can call this function to fetch data on server side.
@@ -10,45 +11,26 @@ import { getSessionJwtPayload } from "./shared/getSessionJwtPayload";
  */
 export async function fetchDataById<T>(
   fetchFn: (api: Api) => Promise<ApiResponse<T>>,
-): Promise<{
-  status: "unauthorized" | "backend_problem" | "no_data_available" | "success";
-  statusCode?: number;
-  data?: T;
-}> {
+): Promise<ApiResponse<T>> {
   const session = await getSessionJwtPayload();
   if (!session) {
-    return { status: "unauthorized" };
+    return { status: "error", statusCode: 401 };
   }
 
   const accessToken = session.accessToken;
   if (!accessToken) {
-    return { status: "unauthorized" };
+    return { status: "error", statusCode: 401 };
   }
 
   const apiConfig = getAPI()
     .enableServerMode()
-    .setBaseUrl(process.env.SERVICE_TASKSYNC as string)
+    .setBaseUrl(envServiceTaskSync)
     .setHeaders({
       "Content-Type": "application/json",
       Authorization: `Bearer ${accessToken}`,
     });
 
-  const response = await fetchFn(apiConfig);
-
-  if (response.status !== "success") {
-    return { status: "backend_problem", statusCode: response.statusCode };
-  }
-
-  const data = response.data;
-  if (!data) {
-    return { status: "no_data_available", statusCode: response.statusCode };
-  }
-
-  return {
-    status: "success",
-    data: data as T,
-    statusCode: response.statusCode,
-  };
+  return await fetchFn(apiConfig);
 }
 
 /**

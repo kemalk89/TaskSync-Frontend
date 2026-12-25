@@ -8,18 +8,22 @@ import { EnterEmailForm } from "./EnterEmailForm";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { EnterFirstProjectNameForm } from "./EnterFirstProjectNameForm";
+import { EnterWorkspaceNameForm } from "./EnterWorkspaceNameForm";
+import { WorkspaceResponse } from "@app/api";
 
 export const OnboardingPage = () => {
   const router = useRouter();
-  const [view, setView] = useState<null | "code" | "password" | "projectName">(
-    null,
-  );
+  const [view, setView] = useState<
+    null | "code" | "password" | "workspaceName" | "projectName"
+  >(null);
   const [email, setEmail] = useState<string>("");
+  const [workspace, setWorkspace] = useState<WorkspaceResponse>();
 
   const getTitle = () => {
     if (view === null) return "Los geht's";
     if (view === "code") return "Verify your email";
     if (view === "password") return "Set your password";
+    if (view === "workspaceName") return "Enter name of your Workspace";
     if (view === "projectName") return "Enter name of your first project";
     return "";
   };
@@ -55,8 +59,16 @@ export const OnboardingPage = () => {
               // Registration succeeded, but automatic login did not.
               router.push("/user/login");
             } else {
-              setView("projectName");
+              setView("workspaceName");
             }
+          }}
+        />
+      )}
+      {view === "workspaceName" && (
+        <EnterWorkspaceNameForm
+          onSubmitted={(data) => {
+            setWorkspace(data);
+            setView("projectName");
           }}
         />
       )}

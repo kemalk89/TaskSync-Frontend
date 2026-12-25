@@ -3,6 +3,7 @@ import {
   CreateSprintCommand,
   CreateSubtaskCommand,
   CreateTicketCommand,
+  CreateWorkspaceCommand,
   ReorderTicketsCommand,
   UpdateProjectCommand,
   UpdateTicketCommand,
@@ -18,6 +19,7 @@ import {
   UserResponse,
   SprintResponse,
   ProjectMemberResponse,
+  WorkspaceResponse,
 } from "./response.models";
 import { tryJson } from "./utils";
 import { Validator } from "./validator";
@@ -470,6 +472,18 @@ export const getAPI = () => {
      */
     syncExternalUser: async (): Promise<ApiResponse<void>> => {
       return post(`${getBaseUrl()}/api/user/external`, {}, headers);
+    },
+    workspace: {
+      createWorkspace: async (
+        data: CreateWorkspaceCommand,
+      ): Promise<ApiResponse<WorkspaceResponse>> => {
+        return post(`${getBaseUrl()}${getContext()}/v1/workspace`, data);
+      },
+      fetchUserWorkspaces: async (): Promise<
+        ApiResponse<ResultResponse<WorkspaceResponse[]>>
+      > => {
+        return get(`${getBaseUrl()}${getContext()}/v1/workspace`, headers);
+      },
     },
     onboarding: {
       start: async (email: string): Promise<ApiResponse<boolean>> => {

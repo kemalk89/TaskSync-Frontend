@@ -82,7 +82,6 @@ const EnterPasswordFields = () => {
     handleChange,
     handleBlur,
     isSubmitting,
-    isValid,
   } = useFormikContext<FormValues>();
 
   return (

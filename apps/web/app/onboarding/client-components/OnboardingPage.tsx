@@ -9,7 +9,6 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { EnterFirstProjectNameForm } from "./EnterFirstProjectNameForm";
 import { EnterWorkspaceNameForm } from "./EnterWorkspaceNameForm";
-import { WorkspaceResponse } from "@app/api";
 
 export const OnboardingPage = () => {
   const router = useRouter();
@@ -17,7 +16,6 @@ export const OnboardingPage = () => {
     null | "code" | "password" | "workspaceName" | "projectName"
   >(null);
   const [email, setEmail] = useState<string>("");
-  const [workspace, setWorkspace] = useState<WorkspaceResponse>();
 
   const getTitle = () => {
     if (view === null) return "Los geht's";
@@ -66,10 +64,7 @@ export const OnboardingPage = () => {
       )}
       {view === "workspaceName" && (
         <EnterWorkspaceNameForm
-          onSubmitted={(data) => {
-            setWorkspace(data);
-            setView("projectName");
-          }}
+          onSubmitted={() => setView("projectName")}
         />
       )}
       {view === "projectName" && (

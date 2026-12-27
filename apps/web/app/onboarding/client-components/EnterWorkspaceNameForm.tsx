@@ -67,7 +67,7 @@ export const EnterWorkspaceNameForm = ({
             Weiter
           </Button>
           <div className="mt-2">
-            <InfoAlert text="In einem Arbeitsbereich können Nutzer Projekte und Aufgaben verwalten." />
+            <InfoAlert text="In einem Arbeitsbereich können Nutzer Projekte und Aufgaben verwalten. Jeder Arbeitsbereich ist in sich abgeschlossen: Seine Projekte und Aufgaben sind in anderen Arbeitsbereichen nicht sichtbar." />
           </div>
         </Form>
       )}

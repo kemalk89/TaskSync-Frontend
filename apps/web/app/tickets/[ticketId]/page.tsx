@@ -3,6 +3,7 @@ import { TicketResponse } from "@app/api";
 import { Metadata } from "next";
 import { fetchDataById } from "../../page-utils";
 import { TicketViewPage } from "@app/ui-components";
+import { DataFetchingError } from "../../shared/DataFetchingError";
 
 type Params = { params: Promise<{ ticketId: string }> };
 
@@ -10,7 +11,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { ticketId } = await params;
 
   const result = await fetchDataById<TicketResponse>((api) =>
-    api.fetchTicket(ticketId)
+    api.fetchTicket(ticketId),
   );
 
   if (result.status !== "success") {
@@ -26,15 +27,11 @@ export default async function Page({ params }: Params) {
   const { ticketId } = await params;
 
   const result = await fetchDataById<TicketResponse>((api) =>
-    api.fetchTicket(ticketId)
+    api.fetchTicket(ticketId),
   );
 
-  if (result.status === "unauthorized") {
-    return <div>Unauthorized</div>;
-  }
-
-  if (result.status !== "success") {
-    return <div>Error calling backend service</div>;
+  if (result.status === "error") {
+    return <DataFetchingError response={result} />;
   }
 
   return <TicketViewPage ticketId={ticketId as unknown as number} />;

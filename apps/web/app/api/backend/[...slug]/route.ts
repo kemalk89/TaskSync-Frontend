@@ -2,10 +2,20 @@ import { type NextRequest } from "next/server";
 import { envServiceTaskSync } from "../../../environment-variables";
 import { getSessionJwtPayload } from "../../../shared/getSessionJwtPayload";
 
-function buildEndpoint(searchParams: string, slug: string | string[]) {
-  const baseUrl = `${envServiceTaskSync as string}/api/`;
+const allowAnonymous = [
+  "/api/v1/onboarding",
+  "/api/v1/onboarding/code-verification",
+  "/api/v1/onboarding/verification-code",
+];
 
-  const path = Array.isArray(slug) ? slug.join("/") : slug;
+function getApiPath(slug: string | string[]) {
+  return "/api/" + (Array.isArray(slug) ? slug.join("/") : slug);
+}
+
+function buildEndpoint(searchParams: string, slug: string | string[]) {
+  const baseUrl = envServiceTaskSync as string;
+
+  const path = getApiPath(slug);
 
   return searchParams
     ? `${baseUrl}${path}?${searchParams}`
@@ -46,14 +56,18 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ slug: string[] }> },
 ) {
+  const slug = (await params).slug;
   const sessionJwtPayload = await getSessionJwtPayload();
-  if (!sessionJwtPayload?.accessToken) {
-    return new Response("Unauthorized", {
-      status: 401,
-    });
+
+  const requiresAuth = allowAnonymous.indexOf(getApiPath(slug)) === -1;
+  if (requiresAuth) {
+    if (!sessionJwtPayload?.accessToken) {
+      return new Response("Unauthorized", {
+        status: 401,
+      });
+    }
   }
 
-  const slug = (await params).slug;
   const searchParams = request.nextUrl.searchParams.toString();
   const endpoint = buildEndpoint(searchParams, slug);
 
@@ -63,7 +77,7 @@ export async function POST(
     duplex: "half",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${sessionJwtPayload.accessToken}`,
+      Authorization: `Bearer ${sessionJwtPayload?.accessToken}`,
     },
   } as RequestInit);
 
@@ -102,22 +116,25 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ slug: string[] }> },
 ) {
+  const slug = (await params).slug;
   const sessionJwtPayload = await getSessionJwtPayload();
-  if (!sessionJwtPayload?.accessToken) {
-    return new Response("Unauthorized", {
-      status: 401,
-    });
+
+  const requiresAuth = allowAnonymous.indexOf(getApiPath(slug)) === -1;
+  if (requiresAuth) {
+    if (!sessionJwtPayload?.accessToken) {
+      return new Response("Unauthorized", {
+        status: 401,
+      });
+    }
   }
 
-  const parts = (await params).slug;
-  const slug = parts.join("/");
   const searchParams = request.nextUrl.searchParams.toString();
   const endpoint = buildEndpoint(searchParams, slug);
 
   const res = await fetch(endpoint, {
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${sessionJwtPayload.accessToken}`,
+      Authorization: `Bearer ${sessionJwtPayload?.accessToken}`,
     },
   });
 

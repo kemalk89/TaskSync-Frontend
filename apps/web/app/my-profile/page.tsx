@@ -27,6 +27,7 @@ export default async function Page() {
       />
       <h2>{session.user.name}</h2>
       <p>{session.user.email}</p>
+      <p>Last Login: </p>
     </div>
   );
 }

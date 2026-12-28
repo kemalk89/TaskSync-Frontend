@@ -198,6 +198,7 @@ export const authConfig = {
         "/user/signup",
         "/user/signup/submit",
         "/user/forgot-password",
+        "/onboarding",
       ];
       const callbackUrl = nextUrl.pathname + nextUrl.search;
       if (!isLoggedIn && nextUrl.pathname === "/") {

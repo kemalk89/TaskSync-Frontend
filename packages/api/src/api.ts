@@ -3,6 +3,7 @@ import {
   CreateSprintCommand,
   CreateSubtaskCommand,
   CreateTicketCommand,
+  CreateWorkspaceCommand,
   ReorderTicketsCommand,
   UpdateProjectCommand,
   UpdateTicketCommand,
@@ -18,6 +19,7 @@ import {
   UserResponse,
   SprintResponse,
   ProjectMemberResponse,
+  WorkspaceResponse,
 } from "./response.models";
 import { tryJson } from "./utils";
 import { Validator } from "./validator";
@@ -37,10 +39,11 @@ const patch = async <T>(
   });
 
   if (!res.ok) {
+    var textData = await res.text();
     return {
       status: "error",
       statusCode: res.status,
-      message: `Network error on URL ${url}: ${res.status}.`,
+      message: textData ?? `Network error on URL ${url}: ${res.status}.`,
     };
   }
 
@@ -68,10 +71,11 @@ const post = async <T>(
     });
 
     if (!res.ok) {
+      var textData = await res.text();
       return {
         status: "error",
         statusCode: res.status,
-        message: `Network error on URL ${url}: ${res.status}.`,
+        message: textData ?? `Network error on URL ${url}: ${res.status}.`,
       };
     }
 
@@ -105,11 +109,11 @@ const get = async <T>(
     });
 
     if (!res.ok) {
-      const errorText = await res.text();
+      var textData = await res.text();
       return {
         status: "error",
         statusCode: res.status,
-        message: errorText ?? `Network error on URL ${url}: ${res.status}.`,
+        message: textData ?? `Network error on URL ${url}: ${res.status}.`,
       };
     }
 
@@ -137,10 +141,11 @@ const remove = async (url: string, headers: Record<string, string> = {}) => {
   });
 
   if (!res.ok) {
+    var textData = await res.text();
     return {
       status: "error",
       statusCode: res.status,
-      message: `Network error on URL ${url}: ${res.status}.`,
+      message: textData ?? `Network error on URL ${url}: ${res.status}.`,
     };
   }
 
@@ -467,6 +472,48 @@ export const getAPI = () => {
      */
     syncExternalUser: async (): Promise<ApiResponse<void>> => {
       return post(`${getBaseUrl()}/api/user/external`, {}, headers);
+    },
+    workspace: {
+      createWorkspace: async (
+        data: CreateWorkspaceCommand,
+      ): Promise<ApiResponse<WorkspaceResponse>> => {
+        return post(`${getBaseUrl()}${getContext()}/v1/workspace`, data);
+      },
+      fetchUserWorkspaces: async (): Promise<
+        ApiResponse<ResultResponse<WorkspaceResponse[]>>
+      > => {
+        return get(`${getBaseUrl()}${getContext()}/v1/workspace`, headers);
+      },
+    },
+    onboarding: {
+      start: async (email: string): Promise<ApiResponse<boolean>> => {
+        return post(`${getBaseUrl()}${getContext()}/v1/onboarding`, {
+          email,
+        });
+      },
+      verify: async (
+        email: string,
+        code: string,
+      ): Promise<ApiResponse<boolean>> => {
+        return post(
+          `${getBaseUrl()}${getContext()}/v1/onboarding/code-verification`,
+          {
+            email,
+            code,
+          },
+        );
+      },
+      register: async (
+        email: string,
+        password: string,
+        emailVerificationCode: string,
+      ): Promise<ApiResponse<boolean>> => {
+        return post(`/user/signup/submit`, {
+          email,
+          password,
+          verificationCode: emailVerificationCode,
+        });
+      },
     },
   };
 };

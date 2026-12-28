@@ -1,9 +1,13 @@
 import { test, expect } from "@playwright/test";
-import { createNewProject } from "./commands/commands";
+import { createNewProject, registerNewUser } from "./commands/commands";
 import { randomUUID } from "crypto";
 
-test("Register and login with username and password", async ({ page }) => {
+test("Register and login with username and password", async ({
+  page,
+  request,
+}) => {
   const username = `e2e-user-${randomUUID()}@tasksync.test`;
+  // No need to introduce a secret for the password - it's only used in tests with a throwaway database.
   const password = "E2e-User-Pw!1";
 
   await page.goto("http://localhost:3000");
@@ -11,17 +15,14 @@ test("Register and login with username and password", async ({ page }) => {
   await page.getByRole("button", { name: "Sign Out" }).click();
 
   // Register e2e user
-  await page.getByRole("link", { name: "Create a new account" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Registrierung" }),
-  ).toBeVisible();
-  await page.getByRole("textbox", { name: "E-Mail" }).fill(username);
-  await page.getByRole("textbox", { name: "Password" }).fill(password);
-  await page.getByRole("button", { name: "Registrieren" }).click();
-  await expect(page.getByText("Registrierung erfolgreich.")).toBeVisible();
+  await registerNewUser({ page, request }, username, password);
+
+  // After registration process, user is logged in -> so logout user first
+  await page.getByRole("button", { name: username }).click();
+  await page.getByRole("button", { name: "Sign Out" }).click();
 
   // Try login with e2e user using wrong pw
-  await page.getByRole("link", { name: "Login" }).click();
+  await page.getByRole("button", { name: "Login" }).click();
   await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
   await page.locator("#email").fill(username);
   await page.getByRole("textbox", { name: "Password" }).fill("wrong-pw");

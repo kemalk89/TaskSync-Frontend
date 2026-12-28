@@ -1,3 +1,7 @@
+export type CreateWorkspaceCommand = {
+  name: string;
+};
+
 export interface CreateProjectRequest {
   title: string;
   description?: string;

@@ -4,6 +4,7 @@ import {
   ResultCodeResourceNotFound,
   BoardResponse,
   TicketResponse,
+  CreateProjectRequest,
 } from "@app/api";
 import {
   QueryClientContext,
@@ -110,6 +111,24 @@ export const useFetchProjectTeam = ({ projectId }: { projectId: number }) => {
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 // Mutations
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
+export const useCreateProject = () => {
+  const { newToast } = useContext(ToastContext);
+
+  return useMutation({
+    mutationFn: (data: CreateProjectRequest) => {
+      return getAPI().saveProject(data);
+    },
+    onSuccess: (response) => {
+      if (response.status === "error") {
+        newToast({
+          msg: "Projekt konnte nicht angelegt werden. Bitte später erneut versuchen.",
+          type: "error",
+        });
+      }
+    },
+  });
+};
+
 export const useUpdateProject = ({
   projectId,
   onSuccessHandler,

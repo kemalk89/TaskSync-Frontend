@@ -5,3 +5,4 @@ export * from "./SortableList/SortableList";
 export * from "./DatePicker";
 export * from "./Board/Board";
 export type * from "./Board/types";
+export * from "./SixDigitCodeInput";

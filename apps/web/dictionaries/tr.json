@@ -3,6 +3,7 @@
     "title": "Ayarlar"
   },
   "navbar": {
+    "workspaces": "Workspaces",
     "projects": "Projeler",
     "tickets": "Biletler",
     "users": "Kullanıcılar",

@@ -3,6 +3,7 @@
     "title": "Einstellungen"
   },
   "navbar": {
+    "workspaces": "Arbeitsbereiche",
     "projects": "Projekte",
     "tickets": "Tickets",
     "users": "Benutzer",

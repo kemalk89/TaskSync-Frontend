@@ -10,6 +10,11 @@ export interface UserResponse {
   modifiedDate?: string;
 }
 
+export interface WorkspaceResponse {
+  id: number;
+  name: string;
+}
+
 export interface ProjectResponse {
   id: number;
   title: string;

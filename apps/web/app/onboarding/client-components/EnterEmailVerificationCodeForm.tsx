@@ -15,7 +15,7 @@ export const EnterEmailVerificationCodeForm = ({
   onVerified,
 }: {
   email: string;
-  onVerified: () => void;
+  onVerified: (code: string) => void;
 }) => {
   const verifyOnboardingCode = useVerifyOnboardingCode();
 
@@ -41,7 +41,7 @@ export const EnterEmailVerificationCodeForm = ({
             {
               onSuccess: (response) => {
                 if (response.status === "success") {
-                  onVerified();
+                  onVerified(values.code);
                 }
               },
               onSettled: () => {

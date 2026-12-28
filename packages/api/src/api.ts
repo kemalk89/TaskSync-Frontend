@@ -506,10 +506,12 @@ export const getAPI = () => {
       register: async (
         email: string,
         password: string,
+        emailVerificationCode: string,
       ): Promise<ApiResponse<boolean>> => {
         return post(`/user/signup/submit`, {
           email,
           password,
+          verificationCode: emailVerificationCode,
         });
       },
     },

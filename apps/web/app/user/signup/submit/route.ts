@@ -44,7 +44,7 @@ function extractSignupErrorMessage(responseData: unknown): string {
 }
 
 export async function POST(request: Request) {
-  const url = envAuthUsernamePasswordUrl + "register";
+  const url = envAuthUsernamePasswordUrl + "api/v1/register";
   const data = await request.json();
 
   const response = await fetch(url, {

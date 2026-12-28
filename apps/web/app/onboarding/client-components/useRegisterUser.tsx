@@ -7,9 +7,17 @@ export const useRegisterUser = () => {
   const { newToast } = useContext(ToastContext);
 
   return useMutation({
-    mutationFn: (data: { email: string; password: string }) => {
-      const { email, password } = data;
-      return getAPI().onboarding.register(email, password);
+    mutationFn: (data: {
+      email: string;
+      password: string;
+      emailVerificationCode: string;
+    }) => {
+      const { email, password, emailVerificationCode } = data;
+      return getAPI().onboarding.register(
+        email,
+        password,
+        emailVerificationCode,
+      );
     },
     onSuccess: (response) => {
       if (response.status === "error") {

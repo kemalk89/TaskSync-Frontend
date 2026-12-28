@@ -16,6 +16,7 @@ export const OnboardingPage = () => {
     null | "code" | "password" | "workspaceName" | "projectName"
   >(null);
   const [email, setEmail] = useState<string>("");
+  const [emailVerificationCode, setEmailVerificationCode] = useState("");
 
   const getTitle = () => {
     if (view === null) return "Los geht's";
@@ -39,12 +40,16 @@ export const OnboardingPage = () => {
       {view === "code" && (
         <EnterEmailVerificationCodeForm
           email={email}
-          onVerified={() => setView("password")}
+          onVerified={(code: string) => {
+            setEmailVerificationCode(code);
+            setView("password");
+          }}
         />
       )}
       {view === "password" && (
         <EnterPasswordForm
           email={email}
+          emailVerificationCode={emailVerificationCode}
           onSubmitted={async (password) => {
             // The account was created: sign the user in with the new credentials
             const signInResponse = await signIn("credentials", {
@@ -63,9 +68,7 @@ export const OnboardingPage = () => {
         />
       )}
       {view === "workspaceName" && (
-        <EnterWorkspaceNameForm
-          onSubmitted={() => setView("projectName")}
-        />
+        <EnterWorkspaceNameForm onSubmitted={() => setView("projectName")} />
       )}
       {view === "projectName" && (
         <EnterFirstProjectNameForm

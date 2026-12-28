@@ -152,9 +152,11 @@ type FormValues = {
 
 export const EnterPasswordForm = ({
   email,
+  emailVerificationCode,
   onSubmitted,
 }: {
   email: string;
+  emailVerificationCode: string;
   onSubmitted: (password: string) => void;
 }) => {
   const registerUser = useRegisterUser();
@@ -174,7 +176,7 @@ export const EnterPasswordForm = ({
         setSubmitting(true);
 
         registerUser.mutate(
-          { email, password: values.password },
+          { email, password: values.password, emailVerificationCode },
           {
             onSettled: () => setSubmitting(false),
             onSuccess: async (response) => {

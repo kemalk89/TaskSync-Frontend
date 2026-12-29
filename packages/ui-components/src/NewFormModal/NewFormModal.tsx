@@ -11,6 +11,7 @@ import {
   ModalHeader,
   ModalTitle,
 } from "react-bootstrap";
+import { useTranslation } from "../i18n";
 
 type Props<T> = {
   title: string;
@@ -44,6 +45,7 @@ export const NewFormModal = <T,>({
 }: Props<T>) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const formRef = useRef<FormikProps<T>>(null);
+  const { t } = useTranslation();
 
   return (
     <>
@@ -64,7 +66,7 @@ export const NewFormModal = <T,>({
         <ModalBody>{children({ setIsSubmitting, formRef })}</ModalBody>
         <ModalFooter>
           <Button variant="outline-secondary" onClick={onCloseDialog}>
-            Abbrechen
+            {t("common.cancel")}
           </Button>
           <Button
             variant="primary"
@@ -73,7 +75,7 @@ export const NewFormModal = <T,>({
               formRef.current?.submitForm();
             }}
           >
-            Speichern
+            {t("common.save")}
           </Button>
         </ModalFooter>
       </Modal>

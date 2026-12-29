@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getAPI } from "@app/api";
 import { Select } from "../../select";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   currentStatusId?: number;
@@ -18,6 +19,7 @@ export const TicketStatusSelect = ({
   isSubmitting,
   onStatusChange,
 }: Props) => {
+  const { t } = useTranslation();
   const {
     data: statusList,
     isLoading,
@@ -37,21 +39,19 @@ export const TicketStatusSelect = ({
 
   if (isError) {
     return (
-      <span className="text-danger">
-        Die Statusliste konnte nicht geladen werden.
-      </span>
+      <span className="text-danger">{t("ticketView.statusListLoadError")}</span>
     );
   }
 
   if (isLoading) {
-    return <span className="text-body-secondary">Loading...</span>;
+    return <span className="text-body-secondary">{t("common.loading")}</span>;
   }
 
   return (
     <Select
       disabled={isSubmitting}
       value={currentStatusId?.toString() ?? ""}
-      placeholder="Status auswählen..."
+      placeholder={t("ticketView.statusSelectPlaceholder")}
       onChange={(value) => onStatusChange(Number(value))}
       options={(statusList ?? []).map((s) => ({
         value: s.id.toString(),

@@ -19,7 +19,7 @@ test.describe(() => {
     await page.getByRole("link", { name: "Projects" }).click();
 
     await expect(
-      page.getByRole("button", { name: "Neues Projekt anlegen" }),
+      page.getByRole("button", { name: "Create new project" }),
     ).toBeVisible();
   });
 });

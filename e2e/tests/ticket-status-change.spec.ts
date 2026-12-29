@@ -13,7 +13,7 @@ test("change ticket status on the ticket view page", async ({
     // ensure page navigation completed:
     await expect(
       page.getByText(
-        "Noch keine Beschreibung vorhanden. Hier klicken, um eine Beschreibung zu schreiben.",
+        "No description yet. Click here to write a description.",
       ),
     ).toBeVisible();
   });

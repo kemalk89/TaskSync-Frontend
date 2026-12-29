@@ -1,4 +1,4 @@
-import { InfoAlert } from "@app/ui-components";
+import { InfoAlert, useTranslation } from "@app/ui-components";
 import { Formik } from "formik";
 import { Button, Form, FormControl } from "react-bootstrap";
 import { useCreateProject } from "../../../../../packages/ui-components/src/features/project-hooks";
@@ -13,6 +13,7 @@ export const EnterFirstProjectNameForm = ({
   onSubmitted: (projectId: number) => void;
 }) => {
   const createProject = useCreateProject();
+  const { t } = useTranslation();
 
   return (
     <Formik<FormValues>
@@ -20,7 +21,7 @@ export const EnterFirstProjectNameForm = ({
       validate={(values) => {
         const errors: Partial<FormValues> = {};
         if (!values.projectName) {
-          errors.projectName = "Required";
+          errors.projectName = t("common.required");
         }
         return errors;
       }}
@@ -63,10 +64,10 @@ export const EnterFirstProjectNameForm = ({
             </FormControl.Feedback>
           </Form.Group>
           <Button type="submit" disabled={isSubmitting} className="w-100">
-            Speichern
+            {t("common.save")}
           </Button>
           <div className="mt-2">
-            <InfoAlert text="Der Projektname kann später immer noch geändert werden. Ebenfalls können weitere Projekte angelegt werden." />
+            <InfoAlert text={t("onboarding.projectInfo")} />
           </div>
         </Form>
       )}

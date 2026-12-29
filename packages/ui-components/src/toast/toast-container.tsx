@@ -5,9 +5,11 @@ import { ToastContext } from "./toast-context";
 import Toast from "react-bootstrap/Toast";
 import BsToastContainer from "react-bootstrap/ToastContainer";
 import { IconExclamationCircleFill } from "../icons/icons";
+import { useTranslation } from "../i18n";
 
 export const ToastContainer = () => {
   const { toastMessages, removeToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   useEffect(() => {
     toastMessages.forEach((msg) => {
@@ -30,24 +32,25 @@ export const ToastContainer = () => {
         zIndex: 1056, // with zIndex 1056, ensure toasts appear above modals
       }}
     >
-      {toastMessages.map((t, i) => (
-        <Toast key={i} onClose={() => removeToast(t)}>
+      {toastMessages.map((toastMsg, i) => (
+        <Toast key={i} onClose={() => removeToast(toastMsg)}>
           <Toast.Header>
             <strong className="me-auto">
-              {t.type === "error" && (
+              {toastMsg.type === "error" && (
                 <>
-                  <IconExclamationCircleFill className="u-fill-danger" /> Fehler
+                  <IconExclamationCircleFill className="u-fill-danger" />{" "}
+                  {t("toast.error")}
                 </>
               )}
-              {t.type === "success" && (
+              {toastMsg.type === "success" && (
                 <>
                   <IconExclamationCircleFill className="u-fill-success" />{" "}
-                  Aktion erfolgreich
+                  {t("toast.success")}
                 </>
               )}
             </strong>
           </Toast.Header>
-          <Toast.Body>{t.msg}</Toast.Body>
+          <Toast.Body>{toastMsg.msg}</Toast.Body>
         </Toast>
       ))}
     </BsToastContainer>

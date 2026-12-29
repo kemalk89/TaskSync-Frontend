@@ -1,6 +1,106 @@
 {
-  "settings": {
-    "title": "Einstellungen"
+  "app": {
+    "description": "TaskSync – verwalten Sie Ihre Projekte, Tickets und Sprints"
+  },
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "view": "Ansehen",
+    "edit": "Bearbeiten",
+    "loading": "Lädt...",
+    "open": "Öffnen",
+    "openInNewTab": "Öffne im neuen Tab",
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert!",
+    "continue": "Weiter",
+    "start": "Starten",
+    "required": "Pflichtfeld",
+    "unknown": "Unbekannt",
+    "title": "Titel",
+    "type": "Typ",
+    "status": "Status",
+    "assignee": "Bearbeiter",
+    "project": "Projekt",
+    "description": "Beschreibung",
+    "labels": "Labels",
+    "userImage": "Benutzerbild",
+    "unauthorized": "Nicht autorisiert",
+    "notAuthorized": "Sie sind nicht berechtigt, diese Seite anzuzeigen!",
+    "unknownError": "Ein unbekannter Fehler ist aufgetreten. Bitte versuchen Sie es später nocheinmal.",
+    "errorCallingBackend": "Fehler beim Aufrufen des Backend-Services. Status Code: {statusCode}",
+    "errorWithStatusCode": "Ein Fehler ist aufgetreten. Status Code: {statusCode}",
+    "titleRequiredValidation": "Geben Sie bitte ein Titel ein.",
+    "descriptionPlaceholder": "Hier können Details eingegeben werden...",
+    "noDescriptionYet": "Noch keine Beschreibung vorhanden. Hier klicken, um eine Beschreibung zu schreiben.",
+    "searchPersonPlaceholder": "Nach einer Person suchen..."
+  },
+  "toast": {
+    "error": "Fehler",
+    "success": "Aktion erfolgreich"
+  },
+  "home": {
+    "ideasTitle": "Ideen für diese Seite",
+    "lastVisitedTickets": "Zuletzt besuchte Tickets",
+    "lastAddedComments": "Zuletzt hinzugefügte Kommentare"
+  },
+  "login": {
+    "title": "Login",
+    "username": "Benutzername",
+    "password": "Passwort",
+    "forgotPassword": "Passwort vergessen?",
+    "loginButton": "Login",
+    "createNewAccount": "Neues Konto erstellen",
+    "orSignInWith": "oder Anmelden mit",
+    "invalidCredentials": "Die eingegebenen Zugangsdaten sind leider nicht korrekt. Bitte überprüfen Sie Ihre Eingaben und versuchen Sie es erneut.",
+    "forgotPasswordTitle": "Passwort vergessen"
+  },
+  "signup": {
+    "title": "Registrierung",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "registerButton": "Registrieren",
+    "alreadyHaveAccountPrefix": "Du hast bereits ein Konto?",
+    "loginLink": "Login",
+    "technicalError": "Ein technischer Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.",
+    "invalidEmailOrPassword": "Ungültige E-Mail-Adresse oder Passwort.",
+    "success": "Registrierung erfolgreich."
+  },
+  "onboarding": {
+    "title": "Onboarding",
+    "startTitle": "Los geht's",
+    "verifyEmailTitle": "Bestätigen Sie Ihre E-Mail-Adresse",
+    "passwordTitle": "Passwort festlegen",
+    "workspaceNameTitle": "Geben Sie den Namen Ihres Arbeitsbereichs ein",
+    "projectNameTitle": "Geben Sie den Namen Ihres ersten Projekts ein",
+    "emailPlaceholder": "Email Adresse eingeben",
+    "alreadyHaveAccountPrefix": "Du hast bereits ein Konto? Hier geht's zum",
+    "loginLink": "Login",
+    "openInbox": "Öffnen Sie Ihr E-Mail-Postfach ({email}) und geben Sie den Bestätigungscode ein:",
+    "submitCode": "Code absenden",
+    "didntReceiveEmail": "Keine E-Mail erhalten?",
+    "resendEmail": "E-Mail erneut senden",
+    "verificationCodeIncomplete": "Der Bestätigungscode ist unvollständig",
+    "newCodeSent": "Ein neuer Code wurde geschickt an {email}. Bitte Email Postfach überprüfen.",
+    "passwordPlaceholder": "Passwort",
+    "passwordRequirements": "Passwort-Anforderungen",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "passwordMinLength": "Mindestens {count} Zeichen",
+    "passwordLowerCase": "Mindestens ein Kleinbuchstabe",
+    "passwordUpperCase": "Mindestens ein Großbuchstabe",
+    "passwordNumber": "Mindestens eine Zahl",
+    "passwordSpecialChar": "Mindestens ein Sonderzeichen",
+    "passwordNotComplexEnough": "Passwort hat nicht genug Komplexität",
+    "accountCreatedInfo": "Mit einem Klick auf \"Weiter\" wird ein Account angelegt.",
+    "workspaceInfo": "In einem Arbeitsbereich können Nutzer Projekte und Aufgaben verwalten. Jeder Arbeitsbereich ist in sich abgeschlossen: Die Projekte und Aufgaben sind in anderen Arbeitsbereichen nicht sichtbar.",
+    "projectInfo": "Der Projektname kann später immer noch geändert werden. Ebenfalls können weitere Projekte angelegt werden.",
+    "tooManyCodes": "Sie haben zu viele Codes angefordert. Bitte warten Sie einen Moment.",
+    "accountAlreadyRegistered": "Dieses Konto ist bereits registriert. Bitte gehen Sie zum Login.",
+    "genericError": "Im Onboarding-Prozess ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut.",
+    "codeInvalid": "Der Code ist ungültig oder abgelaufen. Bitte versuchen Sie es erneut oder fordern Sie einen neuen an.",
+    "codeVerifyError": "Beim Überprüfen Ihres Codes ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut.",
+    "workspaceCreateError": "Arbeitsbereich konnte nicht erstellt werden. Es ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut."
   },
   "navbar": {
     "workspaces": "Arbeitsbereiche",
@@ -8,7 +108,149 @@
     "tickets": "Tickets",
     "users": "Benutzer",
     "my_profile": "Mein Profil",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": "Sprache",
+    "languageChanged": "Die Sprache wurde erfolgreich geändert.",
+    "furtherIdeas": "Weitere Ideen",
+    "changeTheme": "Theme ändern"
+  },
+  "profile": {
+    "title": "Mein Profil",
+    "lastLogin": "Letzter Login:",
+    "userImage": "Benutzerbild"
+  },
+  "projects": {
+    "createTitle": "Neues Projekt anlegen",
+    "createdSuccessfully": "Projekt erfolgreich angelegt",
+    "createError": "Projekt konnte nicht angelegt werden. Bitte später erneut versuchen.",
+    "loadTeamError": "Beim Laden des Projekt-Teams ist ein Fehler ist aufgetreten.",
+    "updateNoPermissions": "Fehlende Berechtigungen: Projekt kann nicht aktualisiert werden.",
+    "projectNotFound": "Aktion kann nicht durchgeführt werden, da das Projekt nicht gefunden werden konnte.",
+    "metadataTitle": "Projekt: {title}",
+    "table": {
+      "name": "Name",
+      "projectManager": "Projektleiter"
+    },
+    "form": {
+      "visibility": "Sichtbarkeit",
+      "visibilityEverybody": "Für alle",
+      "visibilityTeamOnly": "Nur Team",
+      "projectManager": "Projektleiter",
+      "teamMembersHint": "Teammitglieder (Welche Rolle hat dieses Mitglied?)"
+    }
+  },
+  "projectView": {
+    "backlogHeading": "Backlog",
+    "backlogEmpty": "Das Backlog ist leer. Gleich Ticket anlegen:",
+    "noActiveBoard": "Zur Zeit gibt es kein aktives Board.",
+    "noActiveBoardHintPrefix": "Bitte zum Reiter",
+    "noActiveBoardHintSuffix": "wechseln, um einen Board zu planen und zu aktivieren.",
+    "tabs": {
+      "backlog": "Backlog",
+      "board": "Aktives Board",
+      "sprints": "Sprints",
+      "team": "Team",
+      "history": "History",
+      "info": "Info"
+    },
+    "team": {
+      "noProjectManager": "Noch kein Projektleiter vorhanden.",
+      "name": "Name",
+      "roleInProject": "Rolle im Projekt",
+      "projectManagerRole": "Projektleiter"
+    },
+    "assignProjectManager": {
+      "title": "Projektleiter zuweisen",
+      "projectManager": "Projektleiter"
+    },
+    "assignTeamMember": {
+      "title": "Neues Mitglied im Team",
+      "addButton": "Neue Person hinzufügen",
+      "person": "Person",
+      "roleInProject": "Rolle im Projekt",
+      "rolePlaceholder": "Welche Rolle hat diese Person im Projekt?"
+    },
+    "info": {
+      "createdBy": "erstellt von {username},"
+    }
+  },
+  "tickets": {
+    "unknownTicket": "Unbekanntes Ticket",
+    "noStatus": "Noch kein Status",
+    "createSuccess": "Ticket erfolgreich angelegt",
+    "createError": "Ticket konnte nicht angelegt werden. Fehlercode: {statusCode}",
+    "deleteTitle": "Ticket löschen",
+    "deleteConfirm": "Möchten Sie das Ticket wirklich löschen?",
+    "deleteSuccess": "Ticket erfolgreich gelöscht.",
+    "deleteErrorPermissions": "Ticket konnte nicht gelöscht werden: Es fehlen notwendige Berechtigungen.",
+    "deleteError": "Ticket konnte nicht gelöscht werden.",
+    "loadError": "Beim Laden der Tickets ist ein Fehler ist aufgetreten",
+    "loadStatusListError": "Beim Laden der Ticket Status Liste ist ein Fehler ist aufgetreten",
+    "loadProjectsError": "Beim Laden der Projekte ist ein Fehler ist aufgetreten",
+    "loadUsersError": "Beim Laden der Benutzer ist ein Fehler ist aufgetreten",
+    "search": {
+      "searchTitlePlaceholder": "Suche nach Titel...",
+      "searchButton": "Suchen"
+    },
+    "form": {
+      "selectProjectPlaceholder": "Projekt auswählen...",
+      "typePlaceholder": "Dieses Ticket hat den Typ...",
+      "assigneePlaceholder": "Um dieses Ticket kümmert sich..."
+    },
+    "newTicket": {
+      "modalTitle": "Neues Ticket anlegen",
+      "buttonLabel": "Ticket anlegen"
+    }
+  },
+  "ticketView": {
+    "comments": "Kommentare",
+    "details": "Details",
+    "unassigned": "Nicht zugewiesen",
+    "createdBy": "Erstellt von",
+    "createdAt": "Erstellt am",
+    "statusChangeError": "Beim Ändern des Ticket-Status ist ein Fehler aufgetreten.",
+    "statusSelectPlaceholder": "Status auswählen...",
+    "statusListLoadError": "Die Statusliste konnte nicht geladen werden."
+  },
+  "comments": {
+    "placeholder": "Einen Kommentar schreiben...",
+    "deletedByAuthor": "Dieser Kommentar wurde vom Autor gelöscht.",
+    "deleteTitle": "Kommentar löschen",
+    "deleteConfirm": "Möchten Sie den Kommentar wirklich löschen?",
+    "deleteSuccess": "Kommentar erfolgreich gelöscht.",
+    "deleteErrorPermissions": "Kommentar konnte nicht gelöscht werden: Es fehlen notwendige Berechtigungen.",
+    "deleteError": "Kommentar konnte nicht gelöscht werden."
+  },
+  "users": {
+    "table": {
+      "name": "Name",
+      "email": "E-Mail",
+      "source": "Quelle",
+      "roles": "Rollen",
+      "createdDate": "Erstellungsdatum",
+      "modifiedDate": "Änderungsdatum"
+    }
+  },
+  "pagination": {
+    "resultsFound": "{count} Ergebnisse gefunden",
+    "rowsPerPage": "Zeilen pro Seite"
+  },
+  "textEditor": {
+    "normalText": "Normaler Text",
+    "headline1": "Überschrift 1",
+    "headline2": "Überschrift 2",
+    "headline3": "Überschrift 3",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "inlineCode": "Inline-Code",
+    "bulletList": "Aufzählung",
+    "numberedList": "Nummerierte Liste",
+    "codeBlock": "Code-Block"
   },
   "ticket": {
     "subtasks": {

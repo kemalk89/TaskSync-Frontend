@@ -1,4 +1,4 @@
-import { InfoAlert } from "@app/ui-components";
+import { InfoAlert, useTranslation } from "@app/ui-components";
 import { Formik } from "formik";
 import { Button, Form, FormControl } from "react-bootstrap";
 import { useCreateWorkspace } from "./useCreateWorkspace";
@@ -14,6 +14,7 @@ export const EnterWorkspaceNameForm = ({
   onSubmitted: (workspace: WorkspaceResponse) => void;
 }) => {
   const createWorkspace = useCreateWorkspace();
+  const { t } = useTranslation();
 
   return (
     <Formik<FormValues>
@@ -21,7 +22,7 @@ export const EnterWorkspaceNameForm = ({
       validate={(values) => {
         const errors: Partial<FormValues> = {};
         if (!values.workspaceName) {
-          errors.workspaceName = "Required";
+          errors.workspaceName = t("common.required");
         }
         return errors;
       }}
@@ -64,10 +65,10 @@ export const EnterWorkspaceNameForm = ({
             </FormControl.Feedback>
           </Form.Group>
           <Button type="submit" disabled={isSubmitting} className="w-100">
-            Weiter
+            {t("common.continue")}
           </Button>
           <div className="mt-2">
-            <InfoAlert text="In einem Arbeitsbereich können Nutzer Projekte und Aufgaben verwalten. Jeder Arbeitsbereich ist in sich abgeschlossen: Seine Projekte und Aufgaben sind in anderen Arbeitsbereichen nicht sichtbar." />
+            <InfoAlert text={t("onboarding.workspaceInfo")} />
           </div>
         </Form>
       )}

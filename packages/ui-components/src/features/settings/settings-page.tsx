@@ -19,7 +19,7 @@ export const SettingsPage = () => {
     <div>
       <h1>{t("settings.title")}</h1>
       <FormGroup>
-        <FormLabel>Sprache</FormLabel>
+        <FormLabel>{t("settings.language")}</FormLabel>
         <Select
           value={currentLanguage}
           options={[
@@ -31,9 +31,9 @@ export const SettingsPage = () => {
         />
       </FormGroup>
 
-      <h1>Further ideas</h1>
+      <h1>{t("settings.furtherIdeas")}</h1>
       <ul>
-        <li>Change Theme</li>
+        <li>{t("settings.changeTheme")}</li>
       </ul>
     </div>
   );
@@ -41,7 +41,7 @@ export const SettingsPage = () => {
 
 const useChangeCurrentUsersLanguage = () => {
   const { newToast } = useContext(ToastContext);
-  const { changeLanguage } = useTranslation();
+  const { changeLanguage, t } = useTranslation();
 
   return useMutation({
     mutationFn: async (newLanguage: string) => {
@@ -57,7 +57,7 @@ const useChangeCurrentUsersLanguage = () => {
     },
     onSuccess: () => {
       newToast({
-        msg: "Die Sprache wurde erfolgreich geändert.",
+        msg: t("settings.languageChanged"),
         type: "success",
       });
     },

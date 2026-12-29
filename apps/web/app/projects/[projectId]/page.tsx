@@ -4,11 +4,15 @@ import { ProjectViewPage } from "../../../../../packages/ui-components/src/featu
 import { fetchDataById } from "../../page-utils";
 import { Metadata } from "next";
 import { DataFetchingError } from "../../shared/DataFetchingError";
+import { getCurrentLanguage, getDictionary } from "../../dictionaries";
 
 type Params = { params: Promise<{ projectId: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { projectId } = await params;
+
+  const lang = await getCurrentLanguage();
+  const dict = await getDictionary(lang);
 
   const result = await fetchDataById<ProjectResponse>((api) =>
     api.fetchProject(projectId),
@@ -19,7 +23,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   }
 
   return {
-    title: `Project: ${result.data?.title}`,
+    title: dict.projects.metadataTitle.replace(
+      "{title}",
+      result.data?.title ?? "",
+    ),
   };
 }
 

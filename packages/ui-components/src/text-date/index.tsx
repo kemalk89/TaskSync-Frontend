@@ -18,17 +18,26 @@ type Props = {
  * Mode short = 25.09.2025, 12:05:10
  */
 export const TextDate = ({ date, mode = "full" }: Props) => {
+  const { t, currentLanguage } = useTranslation();
+
   if (date === undefined) {
-    return <span>unbekannt</span>;
+    return <span>{t("common.unknown")}</span>;
   }
 
+  const locale =
+    currentLanguage === "de"
+      ? "de-DE"
+      : currentLanguage === "tr"
+        ? "tr-TR"
+        : "en-GB";
+
   const _date = typeof date === "string" ? new Date(date) : date;
-  const formatted = new Intl.DateTimeFormat("de-DE", {
+  const formatted = new Intl.DateTimeFormat(locale, {
     timeStyle: "medium",
     dateStyle: "medium",
   }).format(_date);
 
-  let displayedText = new Intl.DateTimeFormat("de-DE", {
+  let displayedText = new Intl.DateTimeFormat(locale, {
     timeStyle: "short",
     dateStyle: "full",
   }).format(_date);

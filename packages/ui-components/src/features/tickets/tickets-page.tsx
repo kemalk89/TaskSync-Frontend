@@ -14,11 +14,13 @@ import { TicketsTable } from "./tickets-table";
 import { useQuery } from "@tanstack/react-query";
 import { TicketSearchFilter } from "../tickets-search-bar/types";
 import { useDeleteTicketModal } from "../ticket-hooks/use-delete-ticket-modal";
+import { useTranslation } from "../../i18n";
 
 export const TicketsPage = () => {
   const { deleteTicket } = useDeleteTicketModal();
 
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   const { searchParams, updateSearchParams } = useSyncWithSearchParams();
   const pageNumber = searchParams.get("pageNumber") ?? 1;
@@ -63,7 +65,7 @@ export const TicketsPage = () => {
 
       if (result.status === "error") {
         newToast({
-          msg: "Beim Laden der Tickets ist ein Fehler ist aufgetreten",
+          msg: t("tickets.loadError"),
           type: "error",
         });
       }
@@ -78,7 +80,7 @@ export const TicketsPage = () => {
 
       if (result.status === "error") {
         newToast({
-          msg: "Beim Laden der Ticket Status Liste ist ein Fehler ist aufgetreten",
+          msg: t("tickets.loadStatusListError"),
           type: "error",
         });
       }
@@ -97,7 +99,7 @@ export const TicketsPage = () => {
 
       if (result.status === "error") {
         newToast({
-          msg: "Beim Laden der Projekte ist ein Fehler ist aufgetreten",
+          msg: t("tickets.loadProjectsError"),
           type: "error",
         });
       }
@@ -116,7 +118,7 @@ export const TicketsPage = () => {
 
       if (result.status === "error") {
         newToast({
-          msg: "Beim Laden der Benutzer ist ein Fehler ist aufgetreten",
+          msg: t("tickets.loadUsersError"),
           type: "error",
         });
       }

@@ -9,7 +9,7 @@ import {
   FormGroup,
   InputGroup,
 } from "react-bootstrap";
-import { InfoAlert } from "@app/ui-components";
+import { InfoAlert, useTranslation, TFunction } from "@app/ui-components";
 import { useRegisterUser } from "./useRegisterUser";
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -24,25 +24,27 @@ type PasswordRequirement = {
   isFulfilled: (password: string) => boolean;
 };
 
-const PASSWORD_REQUIREMENTS: PasswordRequirement[] = [
+const getPasswordRequirements = (
+  t: TFunction,
+): PasswordRequirement[] => [
   {
-    label: `At least ${MIN_PASSWORD_LENGTH} characters`,
+    label: t("onboarding.passwordMinLength", { count: MIN_PASSWORD_LENGTH }),
     isFulfilled: (password) => password.length >= MIN_PASSWORD_LENGTH,
   },
   {
-    label: "At least one lower case character",
+    label: t("onboarding.passwordLowerCase"),
     isFulfilled: hasLowerCase,
   },
   {
-    label: "At least one upper case character",
+    label: t("onboarding.passwordUpperCase"),
     isFulfilled: hasUpperCase,
   },
   {
-    label: "At least one number",
+    label: t("onboarding.passwordNumber"),
     isFulfilled: hasNumber,
   },
   {
-    label: "At least one special character",
+    label: t("onboarding.passwordSpecialChar"),
     isFulfilled: hasSpecialCharacter,
   },
 ];
@@ -51,29 +53,33 @@ const PASSWORD_REQUIREMENTS: PasswordRequirement[] = [
  * Returns an error message if the password does not fulfill
  * the password requirements, otherwise `undefined`.
  */
-const validatePassword = (password: string): string | undefined => {
+const validatePassword = (
+  password: string,
+  t: TFunction,
+): string | undefined => {
   if (!password) {
-    return "Required";
+    return t("common.required");
   }
   if (password.length < MIN_PASSWORD_LENGTH) {
-    return "Password has not enough complexity";
+    return t("onboarding.passwordNotComplexEnough");
   }
   if (!hasLowerCase(password)) {
-    return "Password has not enough complexity";
+    return t("onboarding.passwordNotComplexEnough");
   }
   if (!hasUpperCase(password)) {
-    return "Password has not enough complexity";
+    return t("onboarding.passwordNotComplexEnough");
   }
   if (!hasNumber(password)) {
-    return "Password has not enough complexity";
+    return t("onboarding.passwordNotComplexEnough");
   }
   if (!hasSpecialCharacter(password)) {
-    return "Password has not enough complexity";
+    return t("onboarding.passwordNotComplexEnough");
   }
 };
 
 const EnterPasswordFields = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const { t } = useTranslation();
   const {
     values,
     errors,
@@ -83,6 +89,8 @@ const EnterPasswordFields = () => {
     handleBlur,
     isSubmitting,
   } = useFormikContext<FormValues>();
+
+  const passwordRequirements = getPasswordRequirements(t);
 
   return (
     <Form onSubmit={handleSubmit}>
@@ -96,14 +104,18 @@ const EnterPasswordFields = () => {
             onChange={handleChange}
             onBlur={handleBlur}
             isInvalid={touched.password && !!errors.password}
-            placeholder="Password"
+            placeholder={t("onboarding.passwordPlaceholder")}
             autoComplete="new-password"
           />
           <Button
             type="button"
             variant="outline-secondary"
             onClick={() => setShowPassword((value) => !value)}
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-label={
+              showPassword
+                ? t("onboarding.hidePassword")
+                : t("onboarding.showPassword")
+            }
           >
             <i
               className={showPassword ? "bi bi-eye-slash" : "bi bi-eye"}
@@ -118,9 +130,9 @@ const EnterPasswordFields = () => {
 
       <ul
         className="list-unstyled small mb-3"
-        aria-label="Password requirements"
+        aria-label={t("onboarding.passwordRequirements")}
       >
-        {PASSWORD_REQUIREMENTS.map((requirement) => {
+        {passwordRequirements.map((requirement) => {
           const isFulfilled = requirement.isFulfilled(values.password);
 
           return (
@@ -136,11 +148,11 @@ const EnterPasswordFields = () => {
       </ul>
 
       <Button disabled={isSubmitting} type="submit" className="w-100">
-        Continue
+        {t("common.continue")}
       </Button>
 
       <div className="mt-2">
-        <InfoAlert text='Mit einem Klick auf "Weiter" wird ein Account angelegt.' />
+        <InfoAlert text={t("onboarding.accountCreatedInfo")} />
       </div>
     </Form>
   );
@@ -160,13 +172,14 @@ export const EnterPasswordForm = ({
   onSubmitted: (password: string) => void;
 }) => {
   const registerUser = useRegisterUser();
+  const { t } = useTranslation();
 
   return (
     <Formik<FormValues>
       initialValues={{ password: "" }}
       validate={(values) => {
         const errors: Partial<FormValues> = {};
-        const validationResult = validatePassword(values.password);
+        const validationResult = validatePassword(values.password, t);
         if (validationResult) {
           errors.password = validationResult;
         }

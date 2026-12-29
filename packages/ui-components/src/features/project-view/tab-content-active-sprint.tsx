@@ -10,6 +10,7 @@ import { getAPI, TicketResponse } from "@app/api";
 import { TicketCardDraggable } from "../ticket-card/ticket-card";
 import { Board, BoardColumn, SortResult } from "@app/ui-lib";
 import { ToastContext } from "../../toast";
+import { useTranslation } from "../../i18n";
 import { useReorderBoardTickets } from "../project-hooks";
 
 export const TabContentActiveSprint = ({
@@ -18,6 +19,7 @@ export const TabContentActiveSprint = ({
   projectId?: number;
 }) => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
   const reorderBoardTickets = useReorderBoardTickets();
 
   const { data: activeSprint } = useQuery({
@@ -45,7 +47,7 @@ export const TabContentActiveSprint = ({
 
       if (result.status === "error") {
         newToast({
-          msg: "Beim Laden der Ticket Status Liste ist ein Fehler ist aufgetreten",
+          msg: t("tickets.loadStatusListError"),
           type: "error",
         });
       }
@@ -125,11 +127,12 @@ export const TabContentActiveSprint = ({
     return (
       <Alert variant="info">
         <p>
-          <IconInfoCircle /> Zur Zeit gibt es kein aktives Board.
+          <IconInfoCircle /> {t("projectView.noActiveBoard")}
         </p>
         <p>
-          Bitte zum Reiter <Link href="?tab=backlog">Backlog</Link> wechseln, um
-          einen Board zu planen und zu aktivieren.
+          {t("projectView.noActiveBoardHintPrefix")}{" "}
+          <Link href="?tab=backlog">{t("projectView.tabs.backlog")}</Link>{" "}
+          {t("projectView.noActiveBoardHintSuffix")}
         </p>
       </Alert>
     );

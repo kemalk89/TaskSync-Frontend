@@ -2,6 +2,11 @@
 
 import { createContext, ReactNode, useContext, useState } from "react";
 
+export type TFunction = (
+  path: string,
+  params?: Record<string, string | number>,
+) => string;
+
 export const TranslationContext = createContext<{
   dictionary: Record<string, unknown>;
   currentLng: string;
@@ -33,6 +38,20 @@ export const TranslationProvider = (props: {
   );
 };
 
+const interpolateParams = (
+  text: string,
+  params?: Record<string, string | number>,
+) => {
+  if (!params) {
+    return text;
+  }
+
+  return Object.entries(params).reduce(
+    (acc, [key, value]) => acc.split(`{${key}}`).join(String(value)),
+    text,
+  );
+};
+
 export const useTranslation = () => {
   const context = useContext(TranslationContext);
 
@@ -41,7 +60,7 @@ export const useTranslation = () => {
   }
 
   return {
-    t: (path: string): string => {
+    t: ((path: string, params?: Record<string, string | number>) => {
       // Validation
       if (!context) {
         return path;
@@ -70,11 +89,11 @@ export const useTranslation = () => {
       }
 
       if (typeof lastNode === "string") {
-        return lastNode;
+        return interpolateParams(lastNode, params);
       }
 
       return path;
-    },
+    }) as TFunction,
     /**
      * Returns current language, like "de" or "en".
      */

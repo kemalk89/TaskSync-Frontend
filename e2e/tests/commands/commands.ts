@@ -16,11 +16,11 @@ export async function createNewProject(page: Page, title: string) {
   await page.goto("http://localhost:3000/projects");
   await page.getByRole("link", { name: "Projects" }).click();
 
-  await page.getByRole("button", { name: "Neues Projekt anlegen" }).click();
+  await page.getByRole("button", { name: "Create new project" }).click();
 
-  await page.getByRole("textbox", { name: "Titel *" }).fill(title);
+  await page.getByRole("textbox", { name: "Title *" }).fill(title);
 
-  await page.getByRole("button", { name: "Speichern" }).click();
+  await page.getByRole("button", { name: "Save" }).click();
 }
 
 export async function registerNewUser(
@@ -29,8 +29,8 @@ export async function registerNewUser(
   password: string,
 ) {
   await page.getByRole("link", { name: "Create a new account" }).click();
-  await page.getByPlaceholder("Email Adresse eingeben").fill(email);
-  await page.getByRole("button", { name: "Starten" }).click();
+  await page.getByPlaceholder("Enter email address").fill(email);
+  await page.getByRole("button", { name: "Start" }).click();
 
   // fetch email verification code (this endpoint is only available in development environment!)
   await expect
@@ -70,12 +70,12 @@ export async function registerNewUser(
 
   const workspaceName = "E2E Test Workspace";
   await page.locator('input[name="workspaceName"]').fill(workspaceName);
-  await page.getByRole("button", { name: "Weiter" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
 
   const salt = new Date().getMilliseconds();
   const projectName = "E2E Test Project " + salt;
   await page.locator('input[name="projectName"]').fill(projectName);
-  await page.getByRole("button", { name: "Speichern" }).click();
+  await page.getByRole("button", { name: "Save" }).click();
 
   await expect(
     page.getByText("Tickets can be dragged and dropped into this section."),

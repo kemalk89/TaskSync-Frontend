@@ -1,5 +1,6 @@
 import { useFormikContext } from "formik";
 import { Button, Form, FormControl, FormGroup } from "react-bootstrap";
+import { useTranslation } from "@app/ui-components";
 
 export const OnboardingForm = () => {
   const {
@@ -11,6 +12,7 @@ export const OnboardingForm = () => {
     handleBlur,
     isSubmitting,
   } = useFormikContext<OnboardingFormValues>();
+  const { t } = useTranslation();
 
   return (
     <Form onSubmit={handleSubmit}>
@@ -22,14 +24,14 @@ export const OnboardingForm = () => {
           onChange={handleChange}
           onBlur={handleBlur}
           isInvalid={touched.email && !!errors.email}
-          placeholder="Email Adresse eingeben"
+          placeholder={t("onboarding.emailPlaceholder")}
         />
         <FormControl.Feedback type="invalid">
           {touched.email && errors.email}
         </FormControl.Feedback>
       </FormGroup>
       <Button disabled={isSubmitting} type="submit" className="w-100">
-        Starten
+        {t("common.start")}
       </Button>
     </Form>
   );

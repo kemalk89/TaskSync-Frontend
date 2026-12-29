@@ -75,7 +75,7 @@ export const TicketViewPage = ({ ticketId }: Props) => {
       onError: () => {
         newToast({
           type: "error",
-          msg: "Beim Ändern des Ticket-Status ist ein Fehler aufgetreten.",
+          msg: t("ticketView.statusChangeError"),
         });
       },
     });
@@ -88,7 +88,7 @@ export const TicketViewPage = ({ ticketId }: Props) => {
     <div>
       <Breadcrumb>
         <Breadcrumb.Item linkAs={Link} href="/projects">
-          Projekte
+          {t("navbar.projects")}
         </Breadcrumb.Item>
         <Breadcrumb.Item
           linkAs={Link}
@@ -105,7 +105,7 @@ export const TicketViewPage = ({ ticketId }: Props) => {
             <div className="flex-grow-1">
               <EditableLine
                 as="div"
-                validationMessage="Geben Sie bitte ein Titel ein."
+                validationMessage={t("common.titleRequiredValidation")}
                 value={ticketResult.data.title}
                 onSubmit={(newTitle) => updateTicket({ title: newTitle })}
                 isSubmitting={isPending}
@@ -115,16 +115,16 @@ export const TicketViewPage = ({ ticketId }: Props) => {
           </h3>
           {ticketResult.data.labels?.length > 0 && (
             <div>
-              <h4>Labels</h4>
+              <h4>{t("common.labels")}</h4>
               {ticketResult.data.labels.map((i) => (
                 <Badge key={i.id}>{i.text}</Badge>
               ))}
             </div>
           )}
           <div className="mt-4">
-            <h4>Beschreibung</h4>
+            <h4>{t("common.description")}</h4>
             <TextEditorReadonly
-              placeholder="Noch keine Beschreibung vorhanden. Hier klicken, um eine Beschreibung zu schreiben."
+              placeholder={t("common.noDescriptionYet")}
               content={ticketResult.data.description}
               onSubmit={(newContent) =>
                 updateTicket({
@@ -142,14 +142,14 @@ export const TicketViewPage = ({ ticketId }: Props) => {
             </div>
           )}
           <div className="mt-4">
-            <h4>Kommentare</h4>
+            <h4>{t("ticketView.comments")}</h4>
             <TicketComments ticketId={ticketId as unknown as string} />
           </div>
         </main>
         <aside>
-          <h4>Details</h4>
+          <h4>{t("ticketView.details")}</h4>
           <dl className="mb-0">
-            <dt>Status</dt>
+            <dt>{t("common.status")}</dt>
             <dd className="mb-3">
               <TicketStatusSelect
                 currentStatusId={ticketResult.data.Status?.id}
@@ -157,19 +157,21 @@ export const TicketViewPage = ({ ticketId }: Props) => {
                 onStatusChange={updateTicketStatus}
               />
             </dd>
-            <dt>Bearbeiter</dt>
+            <dt>{t("common.assignee")}</dt>
             <dd className="mb-3">
               {ticketResult.data.assignee ? (
                 <UserName user={ticketResult.data.assignee} />
               ) : (
-                <span className="text-body-secondary">Nicht zugewiesen</span>
+                <span className="text-body-secondary">
+                  {t("ticketView.unassigned")}
+                </span>
               )}
             </dd>
-            <dt>Erstellt von</dt>
+            <dt>{t("ticketView.createdBy")}</dt>
             <dd className="mb-3">
-              {ticketResult.data.createdBy?.username ?? "Unbekannt"}
+              {ticketResult.data.createdBy?.username ?? t("common.unknown")}
             </dd>
-            <dt>Erstellt am</dt>
+            <dt>{t("ticketView.createdAt")}</dt>
             <dd className="mb-0">
               <TextDateRelative date={ticketResult.data.createdDate} />
             </dd>

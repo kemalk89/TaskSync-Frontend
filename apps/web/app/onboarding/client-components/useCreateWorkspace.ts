@@ -1,10 +1,11 @@
 import { CreateWorkspaceCommand, getAPI } from "@app/api";
-import { ToastContext } from "@app/ui-components";
+import { ToastContext, useTranslation } from "@app/ui-components";
 import { useMutation } from "@tanstack/react-query";
 import { useContext } from "react";
 
 export const useCreateWorkspace = () => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   return useMutation({
     mutationFn: (data: CreateWorkspaceCommand) => {
@@ -13,7 +14,7 @@ export const useCreateWorkspace = () => {
     onSuccess: (response) => {
       if (response.status === "error") {
         newToast({
-          msg: "Could not create workspace. Something went wrong. Please try again later.",
+          msg: t("onboarding.workspaceCreateError"),
           type: "error",
         });
       }

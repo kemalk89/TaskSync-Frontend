@@ -9,7 +9,7 @@ setup("authenticate", async ({ page }) => {
 
   await loginCommand(page);
   await expect(
-    page.getByRole("button", { name: "Ticket anlegen" }),
+    page.getByRole("button", { name: "Create ticket" }),
   ).toBeVisible();
 
   await page.context().storageState({ path: authFile });

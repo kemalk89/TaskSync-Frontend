@@ -5,6 +5,7 @@ import { Button, Col, Form } from "react-bootstrap";
 import { FilterDropdown } from "../../components/filter/filter-dropdown";
 import { ProjectResponse, TicketStatusModel, UserResponse } from "@app/api";
 import { UserName } from "../../components/user-name/user-name";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   initialSearchText?: string | null;
@@ -42,6 +43,7 @@ export const TicketsSearchBar = ({
 
   onSearch,
 }: Props) => {
+  const { t } = useTranslation();
   const [searchText, setSearchText] = useState(initialSearchText ?? "");
   const [selectedLabels, setSelectedLabels] = useState(
     initialSelectedLabels ?? [],
@@ -77,16 +79,16 @@ export const TicketsSearchBar = ({
             <Form.Control
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
-              placeholder="Suche nach Titel..."
+              placeholder={t("tickets.search.searchTitlePlaceholder")}
             />
             <Button type="submit" variant="outline-primary">
-              Suchen
+              {t("tickets.search.searchButton")}
             </Button>
           </div>
 
           <div className="d-flex gap-2">
             <FilterDropdown
-              title="Bearbeiter"
+              title={t("common.assignee")}
               options={userList.map((i) => ({
                 value: i.id.toString(),
                 label: i.username,
@@ -105,7 +107,7 @@ export const TicketsSearchBar = ({
               }}
             />
             <FilterDropdown
-              title="Status"
+              title={t("common.status")}
               options={ticketStatusList.map((i) => ({
                 value: i.id.toString(),
                 label: i.name,
@@ -134,7 +136,7 @@ export const TicketsSearchBar = ({
             />
             {!hiddenFilters.find((i) => i === "projects") && (
               <FilterDropdown
-                title="Projekt"
+                title={t("common.project")}
                 options={projectList.map((i) => ({
                   value: i.id.toString(),
                   label: i.title,
@@ -164,7 +166,7 @@ export const TicketsSearchBar = ({
             )}
 
             <FilterDropdown
-              title="Labels"
+              title={t("common.labels")}
               options={[
                 { value: "1", label: "Awaiting Deployment" },
                 { value: "2", label: "Pair Programming" },

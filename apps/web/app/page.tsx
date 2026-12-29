@@ -1,9 +1,12 @@
 import styles from "./page.module.css";
 import { auth } from "./auth";
 import { SignIn } from "./components/sign-in";
+import { getCurrentLanguage, getDictionary } from "./dictionaries";
 
 export default async function Home() {
   const session = await auth();
+  const lang = await getCurrentLanguage();
+  const dict = await getDictionary(lang);
 
   return (
     <div className={styles.page}>
@@ -11,10 +14,10 @@ export default async function Home() {
         <div className={styles.ctas}>
           {session?.user ? (
             <div>
-              <h1>Ideas for this page</h1>
+              <h1>{dict.home.ideasTitle}</h1>
               <ul>
-                <li>Last visited tickets</li>
-                <li>Last added comments</li>
+                <li>{dict.home.lastVisitedTickets}</li>
+                <li>{dict.home.lastAddedComments}</li>
               </ul>
             </div>
           ) : (

@@ -1,10 +1,11 @@
 import { getAPI } from "@app/api";
-import { ToastContext } from "@app/ui-components";
+import { ToastContext, useTranslation } from "@app/ui-components";
 import { useMutation } from "@tanstack/react-query";
 import { useContext } from "react";
 
 export const useStartOnboarding = () => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   return useMutation({
     mutationFn: (email: string) => {
@@ -14,17 +15,17 @@ export const useStartOnboarding = () => {
       if (response.status === "error") {
         if (response.message === "TOO_MANY_CODES_REQUESTED") {
           newToast({
-            msg: "You've requested too many codes. Please wait a moment.",
+            msg: t("onboarding.tooManyCodes"),
             type: "error",
           });
         } else if (response.message === "USER_ALREADY_EXISTS") {
           newToast({
-            msg: "This account is already registered. Please go to login.",
+            msg: t("onboarding.accountAlreadyRegistered"),
             type: "error",
           });
         } else {
           newToast({
-            msg: "Something went wrong in the onboarding process. Please try again later.",
+            msg: t("onboarding.genericError"),
             type: "error",
           });
         }

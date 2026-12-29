@@ -16,12 +16,14 @@ import {
 } from "react-bootstrap";
 import { Select } from "../../select";
 import { UserName } from "../../components/user-name/user-name";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   projectId: number;
 };
 
 export const AssignProjectManager = ({ projectId }: Props) => {
+  const { t } = useTranslation();
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const {
@@ -46,7 +48,7 @@ export const AssignProjectManager = ({ projectId }: Props) => {
 
   return (
     <NewFormModal<Partial<ProjectFormValues>>
-      title="Projektleiter zuweisen"
+      title={t("projectView.assignProjectManager.title")}
       renderButton={() => {
         return (
           <Button
@@ -55,7 +57,7 @@ export const AssignProjectManager = ({ projectId }: Props) => {
               refetch();
             }}
           >
-            Projektleiter zuweisen
+            {t("projectView.assignProjectManager.title")}
           </Button>
         );
       }}
@@ -71,7 +73,7 @@ export const AssignProjectManager = ({ projectId }: Props) => {
           validate={(values) => {
             const errors: Partial<ProjectFormValues> = {};
             if (!values.projectManagerId) {
-              errors.projectManagerId = "Required";
+              errors.projectManagerId = t("common.required");
             }
             return errors;
           }}
@@ -86,14 +88,14 @@ export const AssignProjectManager = ({ projectId }: Props) => {
             <Form onSubmit={handleSubmit}>
               <FormGroup>
                 <FormLabel htmlFor="projectManager">
-                  Projektleiter{" "}
+                  {t("projectView.assignProjectManager.projectManager")}{" "}
                   <span className="required-field-asterisk">*</span>
                 </FormLabel>
                 <Select
                   isInvalid={
                     touched.projectManagerId && !!errors.projectManagerId
                   }
-                  placeholder="Nach einer Person suchen..."
+                  placeholder={t("common.searchPersonPlaceholder")}
                   value={values.projectManagerId ? values.projectManagerId : ""}
                   disabled={isLoading}
                   onChange={(value) =>

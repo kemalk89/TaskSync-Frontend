@@ -10,6 +10,7 @@ import { ToastContext } from "../../toast";
 import { useParams } from "next/navigation";
 import { QueryClientContext } from "@tanstack/react-query";
 import { QUERY_KEY_PREFIX_FETCH_TICKETS } from "../constants";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   buttonProps?: ButtonProps;
@@ -20,6 +21,7 @@ export const NewTicketDialog = ({ buttonProps = {} }: Props) => {
   const { newToast } = useContext(ToastContext);
   const queryClient = useContext(QueryClientContext);
   const { projectId: projectIdInUrl } = useParams();
+  const { t } = useTranslation();
 
   const handleSaveTicket = async (values: TicketFormValues) => {
     const cmd: CreateTicketCommand = {
@@ -38,10 +40,10 @@ export const NewTicketDialog = ({ buttonProps = {} }: Props) => {
     if (data.status === "error") {
       newToast({
         type: "error",
-        msg: `Ticket konnte nicht angelegt werden. Fehlercode: ${data.statusCode}`,
+        msg: t("tickets.createError", { statusCode: data.statusCode ?? "" }),
       });
     } else {
-      newToast({ type: "success", msg: "Ticket erfolgreich angelegt" });
+      newToast({ type: "success", msg: t("tickets.createSuccess") });
     }
     setDialogOpen(false);
 
@@ -53,8 +55,8 @@ export const NewTicketDialog = ({ buttonProps = {} }: Props) => {
 
   return (
     <NewFormModal<TicketFormValues>
-      title="Neues Ticket anlegen"
-      buttonLabel="Ticket anlegen"
+      title={t("tickets.newTicket.modalTitle")}
+      buttonLabel={t("tickets.newTicket.buttonLabel")}
       buttonProps={buttonProps}
       open={dialogOpen}
       onOpenDialog={() => setDialogOpen(true)}

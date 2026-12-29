@@ -12,6 +12,7 @@ import { copyTextToClipboard } from "@app/utils";
 import { IconThreeDots } from "../../icons/icons";
 import Link from "next/link";
 import { TicketStatusLabel } from "./ticket-status-label";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   isLoading?: boolean;
@@ -24,11 +25,12 @@ type Props = {
  */
 export const TicketsTable = ({ isLoading, tickets, onDeleteTicket }: Props) => {
   const router = useRouter();
+  const { t } = useTranslation();
 
   const handleCopyLinkToClipboard = async (url: string) => {
     const success = await copyTextToClipboard(url);
     if (success) {
-      alert("Link copied!");
+      alert(t("common.linkCopied"));
     }
   };
 
@@ -37,10 +39,10 @@ export const TicketsTable = ({ isLoading, tickets, onDeleteTicket }: Props) => {
       <Table>
         <thead>
           <tr>
-            <th>Titel</th>
-            <th>Projekt</th>
-            <th>Bearbeiter</th>
-            <th>Status</th>
+            <th>{t("common.title")}</th>
+            <th>{t("common.project")}</th>
+            <th>{t("common.assignee")}</th>
+            <th>{t("common.status")}</th>
             <th></th>
           </tr>
         </thead>
@@ -67,13 +69,13 @@ export const TicketsTable = ({ isLoading, tickets, onDeleteTicket }: Props) => {
                     <MoreMenuItem
                       onClick={() => router.push(`/tickets/${ticket.id}`)}
                     >
-                      Öffnen
+                      {t("common.open")}
                     </MoreMenuItem>
                     <MoreMenuItem
                       href={`/tickets/${ticket.id}`}
                       target="_blank"
                     >
-                      Öffne im neuen Tab
+                      {t("common.openInNewTab")}
                     </MoreMenuItem>
                     <MoreMenuItemDivider />
                     <MoreMenuItem
@@ -83,11 +85,11 @@ export const TicketsTable = ({ isLoading, tickets, onDeleteTicket }: Props) => {
                         )
                       }
                     >
-                      Link kopieren
+                      {t("common.copyLink")}
                     </MoreMenuItem>
                     <MoreMenuItemDivider />
                     <MoreMenuItem onClick={() => onDeleteTicket(ticket)}>
-                      Löschen
+                      {t("common.delete")}
                     </MoreMenuItem>
                   </MoreMenu>
                 </td>
@@ -95,7 +97,7 @@ export const TicketsTable = ({ isLoading, tickets, onDeleteTicket }: Props) => {
             ))}
         </tbody>
       </Table>
-      {isLoading && <span>Loading...</span>}
+      {isLoading && <span>{t("common.loading")}</span>}
     </>
   );
 };

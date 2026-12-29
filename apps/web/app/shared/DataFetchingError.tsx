@@ -1,6 +1,7 @@
 import "server-only";
 
 import { ApiResponse } from "@app/api";
+import { getCurrentLanguage, getDictionary } from "../dictionaries";
 
 type Props<T> = {
   response: ApiResponse<T>;
@@ -10,12 +11,20 @@ type Props<T> = {
  * A server-only component to render an error while fetching data
  * server-side in App Router Pages.
  */
-export const DataFetchingError = <T,>({ response }: Props<T>) => {
+export const DataFetchingError = async <T,>({ response }: Props<T>) => {
+  const lang = await getCurrentLanguage();
+  const dict = await getDictionary(lang);
+
   if (response.statusCode === 401) {
-    return <div>Unauthorized</div>;
+    return <div>{dict.common.unauthorized}</div>;
   }
 
   return (
-    <div>Error calling backend service. Status Code: {response.statusCode}</div>
+    <div>
+      {dict.common.errorCallingBackend.replace(
+        "{statusCode}",
+        String(response.statusCode),
+      )}
+    </div>
   );
 };

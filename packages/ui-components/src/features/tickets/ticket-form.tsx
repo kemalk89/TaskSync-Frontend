@@ -10,6 +10,7 @@ import { UserName } from "../../components/user-name/user-name";
 import { TextEditor } from "../../texteditor/texteditor";
 import { useTextEditor } from "../../texteditor/use-texteditor";
 import { SelectMulti } from "../../select-multi";
+import { useTranslation } from "../../i18n";
 
 interface Props {
   formRef: Ref<FormikProps<TicketFormValues>>;
@@ -28,9 +29,10 @@ export const TicketForm = ({
   onSubmitStart,
   onSubmitFinished,
 }: Props) => {
+  const { t } = useTranslation();
   const [projects, setProjects] = useState<ProjectResponse[]>([]);
   const editor = useTextEditor({
-    placeholder: "Hier können Details eingegeben werden...",
+    placeholder: t("common.descriptionPlaceholder"),
   });
 
   useEffect(() => {
@@ -75,13 +77,13 @@ export const TicketForm = ({
       validate={(values) => {
         const errors: Partial<TicketFormValues> = {};
         if (!values.title) {
-          errors.title = "Pflichtfeld";
+          errors.title = t("common.required");
         }
         if (!values.type) {
-          errors.type = "Pflichtfeld";
+          errors.type = t("common.required");
         }
         if (!values.projectId) {
-          errors.projectId = "Pflichtfeld";
+          errors.projectId = t("common.required");
         }
         return errors;
       }}
@@ -98,13 +100,14 @@ export const TicketForm = ({
         <Form onSubmit={formikProps.handleSubmit}>
           <FormGroup className="mb-3">
             <FormLabel htmlFor="type">
-              Projekt <span className="required-field-asterisk">*</span>
+              {t("common.project")}{" "}
+              <span className="required-field-asterisk">*</span>
             </FormLabel>
             <Select
               isInvalid={
                 formikProps.touched.projectId && !!formikProps.errors.projectId
               }
-              placeholder="Projekt auswählen..."
+              placeholder={t("tickets.form.selectProjectPlaceholder")}
               value={formikProps.values.projectId}
               onChange={(value) =>
                 formikProps.setFieldValue("projectId", value)
@@ -121,7 +124,8 @@ export const TicketForm = ({
 
           <FormGroup className="mb-3">
             <FormLabel htmlFor="title">
-              Titel <span className="required-field-asterisk">*</span>
+              {t("common.title")}{" "}
+              <span className="required-field-asterisk">*</span>
             </FormLabel>
             <FormControl
               id="title"
@@ -141,11 +145,12 @@ export const TicketForm = ({
 
           <FormGroup className="mb-3">
             <FormLabel htmlFor="type">
-              Typ <span className="required-field-asterisk">*</span>
+              {t("common.type")}{" "}
+              <span className="required-field-asterisk">*</span>
             </FormLabel>
             <Select
               isInvalid={formikProps.touched.type && !!formikProps.errors.type}
-              placeholder="Dieses Ticket hat den Typ..."
+              placeholder={t("tickets.form.typePlaceholder")}
               value={formikProps.values.type}
               onChange={(value) => formikProps.setFieldValue("type", value)}
               options={[
@@ -169,7 +174,7 @@ export const TicketForm = ({
           </FormGroup>
 
           <FormGroup className="mb-3">
-            <FormLabel htmlFor="labels">Labels</FormLabel>
+            <FormLabel htmlFor="labels">{t("common.labels")}</FormLabel>
             <SelectMulti
               value={formikProps.values.labels.map((v) => v.id)}
               onUnselect={(labelId) => {
@@ -194,9 +199,11 @@ export const TicketForm = ({
           </FormGroup>
 
           <FormGroup className="mb-3">
-            <FormLabel htmlFor="assignee">Zugewiesene Person</FormLabel>
+            <FormLabel htmlFor="assignee">
+              {t("common.assignee")}
+            </FormLabel>
             <Select
-              placeholder="Um dieses Ticket kümmert sich..."
+              placeholder={t("tickets.form.assigneePlaceholder")}
               value={formikProps.values.assignee}
               onChange={(value) =>
                 formikProps.setFieldValue("assignee", value, false)
@@ -214,7 +221,9 @@ export const TicketForm = ({
           </FormGroup>
 
           <FormGroup className="mb-3">
-            <FormLabel htmlFor="description">Beschreibung</FormLabel>
+            <FormLabel htmlFor="description">
+              {t("common.description")}
+            </FormLabel>
             <TextEditor editor={editor} />
           </FormGroup>
         </Form>

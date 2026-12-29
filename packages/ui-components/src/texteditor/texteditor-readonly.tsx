@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { TextEditor } from "./texteditor";
 import { Button } from "react-bootstrap";
 import { useTextEditor } from "./use-texteditor";
+import { useTranslation } from "../i18n";
 
 type Props = {
   content?: Content;
@@ -24,6 +25,7 @@ export const TextEditorReadonly = ({
   onSubmit,
 }: Props) => {
   const [editMode, setEditMode] = useState<boolean>();
+  const { t } = useTranslation();
   const editor = useTextEditor({
     content: getContent(content),
   });
@@ -62,7 +64,7 @@ export const TextEditorReadonly = ({
               }
             }}
           >
-            Speichern
+            {t("common.save")}
           </Button>{" "}
           <Button
             variant="light"
@@ -73,7 +75,7 @@ export const TextEditorReadonly = ({
               editor.commands.setContent(getContent(content));
             }}
           >
-            Abbrechen
+            {t("common.cancel")}
           </Button>
         </div>
       </div>

@@ -8,18 +8,20 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useContext } from "react";
 import { ToastContext } from "../../../toast";
+import { useTranslation } from "../../../i18n";
 
 export const LoginPage = () => {
   const router = useRouter();
   const { newToast } = useContext(ToastContext);
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/";
+  const { t } = useTranslation();
 
   return (
     <div className="d-flex justify-content-center">
       <div style={{ width: "500px" }}>
         <div className="card p-4">
-          <h2>Login</h2>
+          <h2>{t("login.title")}</h2>
           <div className="mt-4">
             <Formik<LoginFormValues>
               initialValues={{
@@ -29,10 +31,10 @@ export const LoginPage = () => {
               validate={(values) => {
                 const errors: Partial<LoginFormValues> = {};
                 if (!values.email) {
-                  errors.email = "Required";
+                  errors.email = t("common.required");
                 }
                 if (!values.password) {
-                  errors.password = "Required";
+                  errors.password = t("common.required");
                 }
                 return errors;
               }}
@@ -45,7 +47,7 @@ export const LoginPage = () => {
                 if (response.error) {
                   newToast({
                     type: "error",
-                    msg: "Die eingegebenen Zugangsdaten sind leider nicht korrekt. Bitte überprüfen Sie Ihre Eingaben und versuchen Sie es erneut.",
+                    msg: t("login.invalidCredentials"),
                   });
                 } else {
                   router.push(callbackUrl);
@@ -56,12 +58,12 @@ export const LoginPage = () => {
             </Formik>
 
             <div className="mt-3 mb-4">
-              <Link href="/onboarding">Create a new account</Link>
+              <Link href="/onboarding">{t("login.createNewAccount")}</Link>
             </div>
 
             <div className="d-flex align-items-center gap-3 my-4 text-body-secondary small">
               <hr className="flex-grow-1 m-0" />
-              <span className="text-nowrap">oder Einloggen mit</span>
+              <span className="text-nowrap">{t("login.orSignInWith")}</span>
               <hr className="flex-grow-1 m-0" />
             </div>
 

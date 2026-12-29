@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Formik } from "formik";
 import { OnboardingForm, OnboardingFormValues } from "./OnboardingForm";
 import { useStartOnboarding } from "./useStartOnboarding";
+import { useTranslation } from "@app/ui-components";
 
 export const EnterEmailForm = ({
   onSubmitted,
@@ -9,6 +10,7 @@ export const EnterEmailForm = ({
   onSubmitted: (email: string) => void;
 }) => {
   const startOnboarding = useStartOnboarding();
+  const { t } = useTranslation();
 
   return (
     <>
@@ -17,7 +19,7 @@ export const EnterEmailForm = ({
         validate={(values) => {
           const errors: Partial<OnboardingFormValues> = {};
           if (!values.email) {
-            errors.email = "Required";
+            errors.email = t("common.required");
           }
           return errors;
         }}
@@ -39,8 +41,8 @@ export const EnterEmailForm = ({
       <hr />
 
       <div>
-        Du hast bereits ein Konto? Hier geht&apos;s zum{" "}
-        <Link href="/user/login">Login</Link>.
+        {t("onboarding.alreadyHaveAccountPrefix")}{" "}
+        <Link href="/user/login">{t("onboarding.loginLink")}</Link>.
       </div>
     </>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ProjectResponse } from "@app/api";
 import { UserName } from "../../components/user-name/user-name";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   isLoading?: boolean;
@@ -11,14 +12,15 @@ type Props = {
 
 export const ProjectsTable = ({ isLoading, projects }: Props) => {
   const router = useRouter();
+  const { t } = useTranslation();
 
   return (
     <>
       <Table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Projektleiter</th>
+            <th>{t("projects.table.name")}</th>
+            <th>{t("projects.table.projectManager")}</th>
             <th></th>
           </tr>
         </thead>
@@ -37,18 +39,18 @@ export const ProjectsTable = ({ isLoading, projects }: Props) => {
                     size="sm"
                     onClick={() => router.push(`/projects/${project.id}`)}
                   >
-                    View
+                    {t("common.view")}
                   </Button>{" "}
-                  <Button size="sm">Edit</Button>{" "}
+                  <Button size="sm">{t("common.edit")}</Button>{" "}
                   <Button size="sm" variant="danger">
-                    Delete
+                    {t("common.delete")}
                   </Button>
                 </td>
               </tr>
             ))}
         </tbody>
       </Table>
-      {isLoading && <span>Loading...</span>}
+      {isLoading && <span>{t("common.loading")}</span>}
     </>
   );
 };

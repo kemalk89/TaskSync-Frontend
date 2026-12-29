@@ -2,6 +2,7 @@
 
 import { ReactNode } from "react";
 import { Button, Modal } from "react-bootstrap";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   show: boolean;
@@ -24,6 +25,8 @@ export const ConfirmationModal = ({
   onConfirm,
   onCancel,
 }: Props) => {
+  const { t } = useTranslation();
+
   return (
     <Modal show={show} onHide={onCancel}>
       <Modal.Header closeButton>
@@ -34,7 +37,7 @@ export const ConfirmationModal = ({
 
       <Modal.Footer>
         <Button variant="light" onClick={onCancel}>
-          Cancel
+          {t("common.cancel")}
         </Button>
         <Button
           variant="danger"

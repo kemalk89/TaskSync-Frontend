@@ -7,11 +7,13 @@ import { Pagination } from "../pagination/pagination";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { UserName } from "../../components/user-name/user-name";
 import { TextDate } from "../../text-date";
+import { useTranslation } from "../../i18n";
 
 export const UsersPage = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const { t } = useTranslation();
   const [data, setData] = useState<PagedResult<UserResponse>>();
 
   const createQueryString = (name: string, value: string) => {
@@ -36,12 +38,12 @@ export const UsersPage = () => {
       <Table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Source</th>
-            <th>Rollen</th>
-            <th>Created Date</th>
-            <th>Modified Date</th>
+            <th>{t("users.table.name")}</th>
+            <th>{t("users.table.email")}</th>
+            <th>{t("users.table.source")}</th>
+            <th>{t("users.table.roles")}</th>
+            <th>{t("users.table.createdDate")}</th>
+            <th>{t("users.table.modifiedDate")}</th>
             <th></th>
           </tr>
         </thead>
@@ -66,9 +68,10 @@ export const UsersPage = () => {
               </td>
 
               <td>
-                <Button size="sm">View</Button> <Button size="sm">Edit</Button>{" "}
+                <Button size="sm">{t("common.view")}</Button>{" "}
+                <Button size="sm">{t("common.edit")}</Button>{" "}
                 <Button size="sm" variant="danger">
-                  Delete
+                  {t("common.delete")}
                 </Button>
               </td>
             </tr>

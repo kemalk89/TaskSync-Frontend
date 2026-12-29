@@ -1,6 +1,106 @@
 {
-  "settings": {
-    "title": "Ayarlar"
+  "app": {
+    "description": "TaskSync – projelerinizi, biletlerinizi ve sprintlerinizi yönetin"
+  },
+  "common": {
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "view": "Görüntüle",
+    "edit": "Düzenle",
+    "loading": "Yükleniyor...",
+    "open": "Aç",
+    "openInNewTab": "Yeni sekmede aç",
+    "copyLink": "Link'i kopyala",
+    "linkCopied": "Link kopyalandı!",
+    "continue": "Devam Et",
+    "start": "Başla",
+    "required": "Zorunlu alan",
+    "unknown": "Bilinmeyen",
+    "title": "Başlık",
+    "type": "Tür",
+    "status": "Durum",
+    "assignee": "Atanan Kişi",
+    "project": "Proje",
+    "description": "Açıklama",
+    "labels": "Etiketler",
+    "userImage": "Kullanıcı görseli",
+    "unauthorized": "Yetkisiz",
+    "notAuthorized": "Bu sayfayı görüntüleme yetkiniz yok!",
+    "unknownError": "Bilinmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
+    "errorCallingBackend": "Backend servisi çağrılırken hata oluştu. Durum kodu: {statusCode}",
+    "errorWithStatusCode": "Bir hata oluştu. Durum kodu: {statusCode}",
+    "titleRequiredValidation": "Lütfen bir başlık girin.",
+    "descriptionPlaceholder": "Detayları buraya girebilirsiniz...",
+    "noDescriptionYet": "Henüz açıklama yok. Açıklama yazmak için buraya tıklayın.",
+    "searchPersonPlaceholder": "Bir kişi arayın..."
+  },
+  "toast": {
+    "error": "Hata",
+    "success": "İşlem başarılı"
+  },
+  "home": {
+    "ideasTitle": "Bu sayfa için fikirler",
+    "lastVisitedTickets": "Son ziyaret edilen biletler",
+    "lastAddedComments": "Son eklenen yorumlar"
+  },
+  "login": {
+    "title": "Giriş",
+    "username": "Kullanıcı adı",
+    "password": "Şifre",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "loginButton": "Giriş",
+    "createNewAccount": "Yeni hesap oluştur",
+    "orSignInWith": "veya şu ile giriş yap",
+    "invalidCredentials": "Girdiğiniz bilgiler maalesef yanlış. Lütfen bilgilerinizi kontrol edip tekrar deneyin.",
+    "forgotPasswordTitle": "Şifremi Unuttum"
+  },
+  "signup": {
+    "title": "Kayıt",
+    "email": "E-posta",
+    "password": "Şifre",
+    "registerButton": "Kayıt ol",
+    "alreadyHaveAccountPrefix": "Zaten hesabınız var mı?",
+    "loginLink": "Giriş",
+    "technicalError": "Teknik bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
+    "invalidEmailOrPassword": "Geçersiz e-posta adresi veya şifre.",
+    "success": "Kayıt başarılı."
+  },
+  "onboarding": {
+    "title": "Onboarding",
+    "startTitle": "Başlayalım",
+    "verifyEmailTitle": "E-postanızı doğrulayın",
+    "passwordTitle": "Şifrenizi belirleyin",
+    "workspaceNameTitle": "Çalışma alanınızın adını girin",
+    "projectNameTitle": "İlk projenizin adını girin",
+    "emailPlaceholder": "E-posta adresi girin",
+    "alreadyHaveAccountPrefix": "Zaten hesabınız var mı? Buradan",
+    "loginLink": "giriş",
+    "openInbox": "E-posta gelen kutunuzu ({email}) açın ve doğrulama kodunu girin:",
+    "submitCode": "Kodu Gönder",
+    "didntReceiveEmail": "E-posta gelmedi mi?",
+    "resendEmail": "E-postayı tekrar gönder",
+    "verificationCodeIncomplete": "Doğrulama kodu eksik",
+    "newCodeSent": "{email} adresine yeni bir kod gönderildi. Lütfen e-posta kutunuzu kontrol edin.",
+    "passwordPlaceholder": "Şifre",
+    "passwordRequirements": "Şifre gereksinimleri",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
+    "passwordMinLength": "En az {count} karakter",
+    "passwordLowerCase": "En az bir küçük harf",
+    "passwordUpperCase": "En az bir büyük harf",
+    "passwordNumber": "En az bir rakam",
+    "passwordSpecialChar": "En az bir özel karakter",
+    "passwordNotComplexEnough": "Şifre yeterince karmaşık değil",
+    "accountCreatedInfo": "\"Devam Et\"e tıklayarak bir hesap oluşturulur.",
+    "workspaceInfo": "Bir çalışma alanında kullanıcılar projeleri ve görevleri yönetebilir. Her çalışma alanı kendi içinde tamamlanmıştır: Projeleri ve görevleri diğer çalışma alanlarında görünmez.",
+    "projectInfo": "Proje adı daha sonra her zaman değiştirilebilir. Ayrıca başka projeler de oluşturulabilir.",
+    "tooManyCodes": "Çok fazla kod talep ettiniz. Lütfen bir süre bekleyin.",
+    "accountAlreadyRegistered": "Bu hesap zaten kayıtlı. Lütfen giriş sayfasına gidin.",
+    "genericError": "Onboarding sürecinde bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin.",
+    "codeInvalid": "Kod geçersiz veya süresi dolmuş. Lütfen tekrar deneyin veya yeni bir kod isteyin.",
+    "codeVerifyError": "Kodunuz doğrulanırken bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin.",
+    "workspaceCreateError": "Çalışma alanı oluşturulamadı. Bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin."
   },
   "navbar": {
     "workspaces": "Workspaces",
@@ -8,7 +108,149 @@
     "tickets": "Biletler",
     "users": "Kullanıcılar",
     "my_profile": "Profilim",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "signIn": "Giriş Yap",
+    "signOut": "Çıkış Yap"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "languageChanged": "Dil başarıyla değiştirildi.",
+    "furtherIdeas": "Diğer fikirler",
+    "changeTheme": "Temayı Değiştir"
+  },
+  "profile": {
+    "title": "Profilim",
+    "lastLogin": "Son Giriş:",
+    "userImage": "Kullanıcı resmi"
+  },
+  "projects": {
+    "createTitle": "Yeni proje oluştur",
+    "createdSuccessfully": "Proje başarıyla oluşturuldu",
+    "createError": "Proje oluşturulamadı. Lütfen daha sonra tekrar deneyin.",
+    "loadTeamError": "Proje ekibi yüklenirken bir hata oluştu.",
+    "updateNoPermissions": "Eksik yetkiler: Proje güncellenemiyor.",
+    "projectNotFound": "Proje bulunamadığı için işlem gerçekleştirilemedi.",
+    "metadataTitle": "Proje: {title}",
+    "table": {
+      "name": "İsim",
+      "projectManager": "Proje Yöneticisi"
+    },
+    "form": {
+      "visibility": "Görünürlük",
+      "visibilityEverybody": "Herkes",
+      "visibilityTeamOnly": "Sadece ekip",
+      "projectManager": "Proje Yöneticisi",
+      "teamMembersHint": "Ekip üyeleri (Bu üyenin rolü nedir?)"
+    }
+  },
+  "projectView": {
+    "backlogHeading": "Backlog",
+    "backlogEmpty": "Backlog boş. Hemen bilet oluştur:",
+    "noActiveBoard": "Şu anda aktif bir pano yok.",
+    "noActiveBoardHintPrefix": "Bir pano planlamak ve etkinleştirmek için lütfen",
+    "noActiveBoardHintSuffix": "sekmesine geçin.",
+    "tabs": {
+      "backlog": "Backlog",
+      "board": "Aktif Pano",
+      "sprints": "Sprintler",
+      "team": "Ekip",
+      "history": "Geçmiş",
+      "info": "Bilgi"
+    },
+    "team": {
+      "noProjectManager": "Henüz proje yöneticisi yok.",
+      "name": "İsim",
+      "roleInProject": "Projedeki rol",
+      "projectManagerRole": "Proje Yöneticisi"
+    },
+    "assignProjectManager": {
+      "title": "Proje yöneticisi ata",
+      "projectManager": "Proje Yöneticisi"
+    },
+    "assignTeamMember": {
+      "title": "Yeni ekip üyesi",
+      "addButton": "Yeni kişi ekle",
+      "person": "Kişi",
+      "roleInProject": "Projedeki rol",
+      "rolePlaceholder": "Bu kişinin projedeki rolü nedir?"
+    },
+    "info": {
+      "createdBy": "{username} tarafından oluşturuldu,"
+    }
+  },
+  "tickets": {
+    "unknownTicket": "Bilinmeyen Bilet",
+    "noStatus": "Henüz durum yok",
+    "createSuccess": "Bilet başarıyla oluşturuldu",
+    "createError": "Bilet oluşturulamadı. Hata kodu: {statusCode}",
+    "deleteTitle": "Bileti sil",
+    "deleteConfirm": "Bu bileti gerçekten silmek istiyor musunuz?",
+    "deleteSuccess": "Bilet başarıyla silindi.",
+    "deleteErrorPermissions": "Bilet silinemedi: Gerekli yetkiler eksik.",
+    "deleteError": "Bilet silinemedi.",
+    "loadError": "Biletler yüklenirken bir hata oluştu",
+    "loadStatusListError": "Bilet durum listesi yüklenirken bir hata oluştu",
+    "loadProjectsError": "Projeler yüklenirken bir hata oluştu",
+    "loadUsersError": "Kullanıcılar yüklenirken bir hata oluştu",
+    "search": {
+      "searchTitlePlaceholder": "Başlığa göre ara...",
+      "searchButton": "Ara"
+    },
+    "form": {
+      "selectProjectPlaceholder": "Proje seçin...",
+      "typePlaceholder": "Bu bilet şu türe sahip...",
+      "assigneePlaceholder": "Bu biletten kim sorumlu olacak..."
+    },
+    "newTicket": {
+      "modalTitle": "Yeni bilet oluştur",
+      "buttonLabel": "Bilet oluştur"
+    }
+  },
+  "ticketView": {
+    "comments": "Yorumlar",
+    "details": "Detaylar",
+    "unassigned": "Atanmamış",
+    "createdBy": "Oluşturan",
+    "createdAt": "Oluşturulma tarihi",
+    "statusChangeError": "Bilet durumu değiştirilirken bir hata oluştu.",
+    "statusSelectPlaceholder": "Durum seçin...",
+    "statusListLoadError": "Durum listesi yüklenemedi."
+  },
+  "comments": {
+    "placeholder": "Yorum yazın...",
+    "deletedByAuthor": "Bu yorum yazar tarafından silindi.",
+    "deleteTitle": "Yorumu sil",
+    "deleteConfirm": "Bu yorumu gerçekten silmek istiyor musunuz?",
+    "deleteSuccess": "Yorum başarıyla silindi.",
+    "deleteErrorPermissions": "Yorum silinemedi: Gerekli yetkiler eksik.",
+    "deleteError": "Yorum silinemedi."
+  },
+  "users": {
+    "table": {
+      "name": "İsim",
+      "email": "E-posta",
+      "source": "Kaynak",
+      "roles": "Roller",
+      "createdDate": "Oluşturulma Tarihi",
+      "modifiedDate": "Değiştirilme Tarihi"
+    }
+  },
+  "pagination": {
+    "resultsFound": "{count} sonuç bulundu",
+    "rowsPerPage": "Sayfa başına satır"
+  },
+  "textEditor": {
+    "normalText": "Normal metin",
+    "headline1": "Başlık 1",
+    "headline2": "Başlık 2",
+    "headline3": "Başlık 3",
+    "bold": "Kalın",
+    "italic": "İtalik",
+    "inlineCode": "Satır içi kod",
+    "bulletList": "Madde işaretli liste",
+    "numberedList": "Numaralı liste",
+    "codeBlock": "Kod bloğu"
   },
   "ticket": {
     "subtasks": {

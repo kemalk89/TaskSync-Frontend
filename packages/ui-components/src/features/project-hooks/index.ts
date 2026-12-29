@@ -17,6 +17,8 @@ import {
 } from "../../../../api/src/request.models";
 import { ToastContext, ToastMessage } from "../../toast";
 import { useContext } from "react";
+import { useTranslation } from "../../i18n";
+import { TFunction } from "../../i18n";
 import {
   getQueryKeyFetchProjectMembers,
   QUERY_KEY_FETCH_PROJECT_BY_ID,
@@ -85,6 +87,7 @@ export const useFetchDraftBoard = ({
 
 export const useFetchProjectTeam = ({ projectId }: { projectId: number }) => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   return useQuery({
     queryKey: getQueryKeyFetchProjectMembers(projectId),
@@ -96,7 +99,7 @@ export const useFetchProjectTeam = ({ projectId }: { projectId: number }) => {
       const response = await getAPI().get.fetchTeam(projectId);
       if (response.status === "error") {
         newToast({
-          msg: "Beim Laden des Projekt-Teams ist ein Fehler ist aufgetreten.",
+          msg: t("projects.loadTeamError"),
           type: "error",
         });
 
@@ -113,6 +116,7 @@ export const useFetchProjectTeam = ({ projectId }: { projectId: number }) => {
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 export const useCreateProject = () => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   return useMutation({
     mutationFn: (data: CreateProjectRequest) => {
@@ -121,7 +125,7 @@ export const useCreateProject = () => {
     onSuccess: (response) => {
       if (response.status === "error") {
         newToast({
-          msg: "Projekt konnte nicht angelegt werden. Bitte später erneut versuchen.",
+          msg: t("projects.createError"),
           type: "error",
         });
       }
@@ -137,6 +141,7 @@ export const useUpdateProject = ({
   onSuccessHandler: () => void;
 }) => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   return useMutation({
     mutationFn: (command: UpdateProjectCommand) => {
@@ -148,9 +153,9 @@ export const useUpdateProject = ({
     },
     onSuccess: (response) => {
       if (response.status === "error" && response.message) {
-        handleError(response.message, newToast);
+        handleError(response.message, newToast, t);
       } else if (response.data?.error) {
-        handleError(response.data.error, newToast);
+        handleError(response.data.error, newToast, t);
       } else {
         onSuccessHandler();
       }
@@ -163,6 +168,7 @@ export const useReorderBoardTickets = (options?: {
 }) => {
   const queryClient = useContext(QueryClientContext);
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   return useMutation({
     mutationFn: (command: {
@@ -178,7 +184,7 @@ export const useReorderBoardTickets = (options?: {
     },
     onSuccess: (response) => {
       if (response.status === "error" && response.message) {
-        handleError(response.message, newToast);
+        handleError(response.message, newToast, t);
       } else {
         queryClient?.invalidateQueries({
           queryKey: [QUERY_KEY_PREFIX_FETCH_TICKETS],
@@ -196,6 +202,7 @@ export const useAssignTicketToDraftBoard = (options?: {
 }) => {
   const queryClient = useContext(QueryClientContext);
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   return useMutation({
     mutationFn: (command: {
@@ -213,9 +220,9 @@ export const useAssignTicketToDraftBoard = (options?: {
     },
     onSuccess: (response) => {
       if (response.status === "error" && response.message) {
-        handleError(response.message, newToast);
+        handleError(response.message, newToast, t);
       } else if (response.data?.error) {
-        handleError(response.data.error, newToast);
+        handleError(response.data.error, newToast, t);
       } else {
         queryClient?.invalidateQueries({
           queryKey: [QUERY_KEY_PREFIX_FETCH_TICKETS],
@@ -234,16 +241,15 @@ export const useAssignTicketToDraftBoard = (options?: {
 const handleError = (
   errCode: string,
   newToastFn: (msg: ToastMessage) => void,
+  t: TFunction,
 ) => {
-  let msg =
-    "Ein unbekannter Fehler ist aufgetreten. Bitte versuchen Sie es später nocheinmal.";
+  let msg = t("common.unknownError");
   switch (errCode) {
     case ResultCodeNoPermissions:
-      msg = "Fehlende Berechtigungen: Projekt kann nicht aktualisiert werden.";
+      msg = t("projects.updateNoPermissions");
       break;
     case ResultCodeResourceNotFound:
-      msg =
-        "Aktion kann nicht durchgeführt werden, da das Projekt nicht gefunden werden konnte.";
+      msg = t("projects.projectNotFound");
       break;
   }
 

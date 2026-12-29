@@ -13,6 +13,7 @@ import {
 import { TicketResponse } from "@app/api";
 import { copyTextToClipboard } from "@app/utils";
 import { Draggable } from "@app/ui-lib";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   identifier: string;
@@ -26,18 +27,19 @@ export const TicketCardDraggable = ({
   onDelete,
 }: Props) => {
   const router = useRouter();
+  const { t } = useTranslation();
 
   const handleCopyLinkToClipboard = async (url: string) => {
     const success = await copyTextToClipboard(url);
     if (success) {
-      alert("Link copied!");
+      alert(t("common.linkCopied"));
     }
   };
 
   if (!ticket) {
     return (
       <Card body bg="light" border="dark" className={styles.card}>
-        Unknown Ticket
+        {t("tickets.unknownTicket")}
       </Card>
     );
   }
@@ -108,10 +110,10 @@ export const TicketCardDraggable = ({
           </div>
           <MoreMenu button={<IconThreeDots />}>
             <MoreMenuItem onClick={() => router.push(`/tickets/${ticket.id}`)}>
-              Öffnen
+              {t("common.open")}
             </MoreMenuItem>
             <MoreMenuItem href={`/tickets/${ticket.id}`} target="_blank">
-              Öffne im neuen Tab
+              {t("common.openInNewTab")}
             </MoreMenuItem>
             <MoreMenuItemDivider />
             <MoreMenuItem
@@ -121,11 +123,11 @@ export const TicketCardDraggable = ({
                 )
               }
             >
-              Link kopieren
+              {t("common.copyLink")}
             </MoreMenuItem>
             <MoreMenuItemDivider />
             <MoreMenuItem onClick={() => onDelete(ticket)}>
-              Löschen
+              {t("common.delete")}
             </MoreMenuItem>
           </MoreMenu>
         </div>

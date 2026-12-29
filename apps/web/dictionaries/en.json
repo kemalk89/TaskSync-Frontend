@@ -1,6 +1,106 @@
 {
-  "settings": {
-    "title": "Settings"
+  "app": {
+    "description": "TaskSync – manage your projects, tickets and sprints"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "view": "View",
+    "edit": "Edit",
+    "loading": "Loading...",
+    "open": "Open",
+    "openInNewTab": "Open in new tab",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied!",
+    "continue": "Continue",
+    "start": "Start",
+    "required": "Required",
+    "unknown": "Unknown",
+    "title": "Title",
+    "type": "Type",
+    "status": "Status",
+    "assignee": "Assignee",
+    "project": "Project",
+    "description": "Description",
+    "labels": "Labels",
+    "userImage": "User image",
+    "unauthorized": "Unauthorized",
+    "notAuthorized": "You are not authorized to view this page!",
+    "unknownError": "An unknown error occurred. Please try again later.",
+    "errorCallingBackend": "Error calling backend service. Status Code: {statusCode}",
+    "errorWithStatusCode": "An error occurred. Status Code: {statusCode}",
+    "titleRequiredValidation": "Please enter a title.",
+    "descriptionPlaceholder": "Enter details here...",
+    "noDescriptionYet": "No description yet. Click here to write a description.",
+    "searchPersonPlaceholder": "Search for a person..."
+  },
+  "toast": {
+    "error": "Error",
+    "success": "Success"
+  },
+  "home": {
+    "ideasTitle": "Ideas for this page",
+    "lastVisitedTickets": "Last visited tickets",
+    "lastAddedComments": "Last added comments"
+  },
+  "login": {
+    "title": "Login",
+    "username": "Username",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "loginButton": "Login",
+    "createNewAccount": "Create a new account",
+    "orSignInWith": "or sign in with",
+    "invalidCredentials": "The credentials you entered are not correct. Please check your input and try again.",
+    "forgotPasswordTitle": "Forgot Password"
+  },
+  "signup": {
+    "title": "Sign up",
+    "email": "Email",
+    "password": "Password",
+    "registerButton": "Sign up",
+    "alreadyHaveAccountPrefix": "Already have an account?",
+    "loginLink": "Login",
+    "technicalError": "A technical error occurred. Please try again later.",
+    "invalidEmailOrPassword": "Invalid email address or password.",
+    "success": "Registration successful."
+  },
+  "onboarding": {
+    "title": "Onboarding",
+    "startTitle": "Let's get started",
+    "verifyEmailTitle": "Verify your email",
+    "passwordTitle": "Set your password",
+    "workspaceNameTitle": "Enter name of your Workspace",
+    "projectNameTitle": "Enter name of your first project",
+    "emailPlaceholder": "Enter email address",
+    "alreadyHaveAccountPrefix": "Already have an account? Here you can go to the",
+    "loginLink": "Login",
+    "openInbox": "Open your email inbox ({email}) and enter the verification code:",
+    "submitCode": "Submit Code",
+    "didntReceiveEmail": "Didn't receive an email?",
+    "resendEmail": "Resend email",
+    "verificationCodeIncomplete": "The verification code is incomplete",
+    "newCodeSent": "A new code has been sent to {email}. Please check your email inbox.",
+    "passwordPlaceholder": "Password",
+    "passwordRequirements": "Password requirements",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "passwordMinLength": "At least {count} characters",
+    "passwordLowerCase": "At least one lower case character",
+    "passwordUpperCase": "At least one upper case character",
+    "passwordNumber": "At least one number",
+    "passwordSpecialChar": "At least one special character",
+    "passwordNotComplexEnough": "Password has not enough complexity",
+    "accountCreatedInfo": "By clicking \"Continue\" an account will be created.",
+    "workspaceInfo": "In a workspace, users can manage projects and tasks. Each workspace is self-contained: Its projects and tasks are not visible in other workspaces.",
+    "projectInfo": "The project name can be changed later at any time. Additional projects can also be created.",
+    "tooManyCodes": "You've requested too many codes. Please wait a moment.",
+    "accountAlreadyRegistered": "This account is already registered. Please go to login.",
+    "genericError": "Something went wrong in the onboarding process. Please try again later.",
+    "codeInvalid": "The code is invalid or has expired. Please try again or request a new one.",
+    "codeVerifyError": "Something went wrong while verifying your code. Please try again later.",
+    "workspaceCreateError": "Could not create workspace. Something went wrong. Please try again later."
   },
   "navbar": {
     "workspaces": "Workspaces",
@@ -8,7 +108,149 @@
     "tickets": "Tickets",
     "users": "Users",
     "my_profile": "My Profile",
-    "settings": "Settings"
+    "settings": "Settings",
+    "signIn": "Sign In",
+    "signOut": "Sign Out"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageChanged": "Language changed successfully.",
+    "furtherIdeas": "Further ideas",
+    "changeTheme": "Change Theme"
+  },
+  "profile": {
+    "title": "My Profile",
+    "lastLogin": "Last Login:",
+    "userImage": "User Image"
+  },
+  "projects": {
+    "createTitle": "Create new project",
+    "createdSuccessfully": "Project created successfully",
+    "createError": "Project could not be created. Please try again later.",
+    "loadTeamError": "An error occurred while loading the project team.",
+    "updateNoPermissions": "Missing permissions: Project cannot be updated.",
+    "projectNotFound": "The action could not be performed because the project could not be found.",
+    "metadataTitle": "Project: {title}",
+    "table": {
+      "name": "Name",
+      "projectManager": "Project Manager"
+    },
+    "form": {
+      "visibility": "Visibility",
+      "visibilityEverybody": "Everybody",
+      "visibilityTeamOnly": "Team only",
+      "projectManager": "Project Manager",
+      "teamMembersHint": "Team members (What is role of this member?)"
+    }
+  },
+  "projectView": {
+    "backlogHeading": "Backlog",
+    "backlogEmpty": "The backlog is empty. Create a ticket right away:",
+    "noActiveBoard": "There is currently no active board.",
+    "noActiveBoardHintPrefix": "Please switch to the",
+    "noActiveBoardHintSuffix": "tab to plan and activate a board.",
+    "tabs": {
+      "backlog": "Backlog",
+      "board": "Active Board",
+      "sprints": "Sprints",
+      "team": "Team",
+      "history": "History",
+      "info": "Info"
+    },
+    "team": {
+      "noProjectManager": "No project manager yet.",
+      "name": "Name",
+      "roleInProject": "Role in project",
+      "projectManagerRole": "Project Manager"
+    },
+    "assignProjectManager": {
+      "title": "Assign project manager",
+      "projectManager": "Project Manager"
+    },
+    "assignTeamMember": {
+      "title": "New team member",
+      "addButton": "Add new person",
+      "person": "Person",
+      "roleInProject": "Role in project",
+      "rolePlaceholder": "What role does this person have in the project?"
+    },
+    "info": {
+      "createdBy": "created by {username},"
+    }
+  },
+  "tickets": {
+    "unknownTicket": "Unknown Ticket",
+    "noStatus": "No status yet",
+    "createSuccess": "Ticket created successfully",
+    "createError": "Ticket could not be created. Error code: {statusCode}",
+    "deleteTitle": "Delete ticket",
+    "deleteConfirm": "Do you really want to delete this ticket?",
+    "deleteSuccess": "Ticket deleted successfully.",
+    "deleteErrorPermissions": "Ticket could not be deleted: Missing permissions.",
+    "deleteError": "Ticket could not be deleted.",
+    "loadError": "An error occurred while loading the tickets",
+    "loadStatusListError": "An error occurred while loading the ticket status list",
+    "loadProjectsError": "An error occurred while loading the projects",
+    "loadUsersError": "An error occurred while loading the users",
+    "search": {
+      "searchTitlePlaceholder": "Search by title...",
+      "searchButton": "Search"
+    },
+    "form": {
+      "selectProjectPlaceholder": "Select project...",
+      "typePlaceholder": "This ticket has the type...",
+      "assigneePlaceholder": "Who will take care of this ticket..."
+    },
+    "newTicket": {
+      "modalTitle": "Create new ticket",
+      "buttonLabel": "Create ticket"
+    }
+  },
+  "ticketView": {
+    "comments": "Comments",
+    "details": "Details",
+    "unassigned": "Unassigned",
+    "createdBy": "Created by",
+    "createdAt": "Created on",
+    "statusChangeError": "An error occurred while changing the ticket status.",
+    "statusSelectPlaceholder": "Select status...",
+    "statusListLoadError": "The status list could not be loaded."
+  },
+  "comments": {
+    "placeholder": "Write a comment...",
+    "deletedByAuthor": "This comment was deleted by the author.",
+    "deleteTitle": "Delete comment",
+    "deleteConfirm": "Do you really want to delete this comment?",
+    "deleteSuccess": "Comment deleted successfully.",
+    "deleteErrorPermissions": "Comment could not be deleted: Missing permissions.",
+    "deleteError": "Comment could not be deleted."
+  },
+  "users": {
+    "table": {
+      "name": "Name",
+      "email": "Email",
+      "source": "Source",
+      "roles": "Roles",
+      "createdDate": "Created Date",
+      "modifiedDate": "Modified Date"
+    }
+  },
+  "pagination": {
+    "resultsFound": "{count} results found",
+    "rowsPerPage": "Rows per page"
+  },
+  "textEditor": {
+    "normalText": "Normal text",
+    "headline1": "Headline 1",
+    "headline2": "Headline 2",
+    "headline3": "Headline 3",
+    "bold": "Bold",
+    "italic": "Italic",
+    "inlineCode": "Inline code",
+    "bulletList": "Bullet list",
+    "numberedList": "Numbered list",
+    "codeBlock": "Code block"
   },
   "ticket": {
     "subtasks": {

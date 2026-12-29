@@ -4,6 +4,7 @@ import { useConfirmationModal } from "../../components/confirmation-modal";
 import { getAPI, TicketResponse } from "@app/api";
 import { QueryClientContext } from "@tanstack/react-query";
 import { QUERY_KEY_PREFIX_FETCH_TICKETS } from "../constants";
+import { useTranslation } from "../../i18n";
 
 /**
  * Provides method to delete a ticket:
@@ -14,6 +15,7 @@ import { QUERY_KEY_PREFIX_FETCH_TICKETS } from "../constants";
 export const useDeleteTicketModal = () => {
   const queryClient = useContext(QueryClientContext);
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
   const {
     setConfirmationModalPending,
     showConfirmationModal,
@@ -23,9 +25,9 @@ export const useDeleteTicketModal = () => {
   const deleteTicket = (ticket: TicketResponse) => {
     showConfirmationModal(
       {
-        title: "Ticket löschen",
+        title: t("tickets.deleteTitle"),
         data: ticket,
-        body: <p>Möchten Sie das Ticket wirklich löschen?</p>,
+        body: <p>{t("tickets.deleteConfirm")}</p>,
       },
       {
         onConfirm: onConfirmDeleteTicket,
@@ -46,14 +48,14 @@ export const useDeleteTicketModal = () => {
         const result = await getAPI().deleteTicket(ticketId);
         if (result.status === "error") {
           newToast({
-            msg: "Ticket konnte nicht gelöscht werden: Es fehlen notwendige Berechtigungen.",
+            msg: t("tickets.deleteErrorPermissions"),
             type: "error",
           });
 
           setConfirmationModalPending(false);
         } else {
           newToast({
-            msg: "Ticket erfolgreich gelöscht.",
+            msg: t("tickets.deleteSuccess"),
             type: "success",
           });
 
@@ -65,7 +67,7 @@ export const useDeleteTicketModal = () => {
         }
       } catch {
         newToast({
-          msg: "Ticket konnte nicht gelöscht werden.",
+          msg: t("tickets.deleteError"),
           type: "error",
         });
 

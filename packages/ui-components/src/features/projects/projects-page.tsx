@@ -10,9 +10,11 @@ import { ProjectsTable } from "./projects-table";
 import { useQuery } from "@tanstack/react-query";
 import { ToastContext } from "../../toast";
 import { PAGED_RESULT_EMPTY } from "../constants";
+import { useTranslation } from "../../i18n";
 
 export const ProjectsPage = () => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   const router = useRouter();
   const pathname = usePathname();
@@ -48,7 +50,9 @@ export const ProjectsPage = () => {
       if (response.status === "error") {
         newToast({
           type: "error",
-          msg: `Ein Fehler ist aufgetreten. Status Code: ${response.statusCode}`,
+          msg: t("common.errorWithStatusCode", {
+            statusCode: response.statusCode,
+          }),
         });
       }
 
@@ -62,8 +66,8 @@ export const ProjectsPage = () => {
   return (
     <>
       <NewFormModal<ProjectFormValues>
-        title="Neues Projekt anlegen"
-        buttonLabel="Neues Projekt anlegen"
+        title={t("projects.createTitle")}
+        buttonLabel={t("projects.createTitle")}
         open={dialogOpen}
         onOpenDialog={() => setDialogOpen(true)}
         onCloseDialog={() => setDialogOpen(false)}
@@ -77,7 +81,7 @@ export const ProjectsPage = () => {
               if (result.data?.id) {
                 router.push(`/projects/${result.data.id}?tab=projectInfo`);
                 newToast({
-                  msg: "Projekt erfolgreich angelegt",
+                  msg: t("projects.createdSuccessfully"),
                   type: "success",
                 });
               }

@@ -12,6 +12,7 @@ import { useContext, useState } from "react";
 import { ToastContext } from "../../toast";
 import { useConfirmationModal } from "../../components/confirmation-modal";
 import { useTextEditor } from "../../texteditor/use-texteditor";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   ticketId: string;
@@ -19,6 +20,7 @@ type Props = {
 
 export const TicketComments = ({ ticketId }: Props) => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
   const [isEditorVisible, setIsEditorVisible] = useState(false);
   const {
     setConfirmationModalPending,
@@ -27,7 +29,7 @@ export const TicketComments = ({ ticketId }: Props) => {
   } = useConfirmationModal();
 
   const editor = useTextEditor({
-    placeholder: "Einen Kommentar schreiben...",
+    placeholder: t("comments.placeholder"),
   });
 
   const { data: commentsResponse, refetch: reloadComments } = useQuery({
@@ -76,14 +78,14 @@ export const TicketComments = ({ ticketId }: Props) => {
       const result = await deleteComment(commentId.toString());
       if (result.status === "error") {
         newToast({
-          msg: "Kommentar konnte nicht gelöscht werden: Es fehlen notwendige Berechtigungen.",
+          msg: t("comments.deleteErrorPermissions"),
           type: "error",
         });
 
         setConfirmationModalPending(false);
       } else {
         newToast({
-          msg: "Kommentar erfolgreich gelöscht.",
+          msg: t("comments.deleteSuccess"),
           type: "success",
         });
 
@@ -91,7 +93,7 @@ export const TicketComments = ({ ticketId }: Props) => {
       }
     } catch {
       newToast({
-        msg: "Kommentar konnte nicht gelöscht werden.",
+        msg: t("comments.deleteError"),
         type: "error",
       });
 
@@ -102,8 +104,8 @@ export const TicketComments = ({ ticketId }: Props) => {
   const handleDeleteComment = (commentId: number) => {
     showConfirmationModal(
       {
-        title: "Kommentar löschen",
-        body: <p>Möchten Sie den Kommentar wirklich löschen?</p>,
+        title: t("comments.deleteTitle"),
+        body: <p>{t("comments.deleteConfirm")}</p>,
         data: commentId,
       },
       {
@@ -120,7 +122,7 @@ export const TicketComments = ({ ticketId }: Props) => {
         {!isEditorVisible ? (
           <Form.Control
             type="text"
-            placeholder="Einen Kommentar schreiben..."
+            placeholder={t("comments.placeholder")}
             onClick={() => {
               if (editor) editor.commands.setContent("");
               setIsEditorVisible(true);
@@ -135,10 +137,10 @@ export const TicketComments = ({ ticketId }: Props) => {
                 onClick={handleSaveComment}
                 disabled={isPendingSaveComment}
               >
-                Speichern
+                {t("common.save")}
               </Button>
               <Button variant="light" onClick={() => setIsEditorVisible(false)}>
-                Abbrechen
+                {t("common.cancel")}
               </Button>
             </div>
           </>
@@ -158,14 +160,14 @@ export const TicketComments = ({ ticketId }: Props) => {
 
           {comment.isDeleted ? (
             <div>
-              <i>Dieser Kommentar wurde vom Autor gelöscht.</i>
+              <i>{t("comments.deletedByAuthor")}</i>
             </div>
           ) : (
             <TextEditorReadonly content={comment.comment} />
           )}
           {!comment.isDeleted && (
             <Button
-              title="Kommentar löschen"
+              title={t("comments.deleteTitle")}
               size="sm"
               variant="light"
               disabled={isPendingDeleteComment}

@@ -12,6 +12,7 @@ import {
   IconListUl,
 } from "../icons/icons";
 import { Button, ButtonGroup } from "react-bootstrap";
+import { useTranslation } from "../i18n";
 
 import styles from "./styles.module.css";
 
@@ -24,6 +25,8 @@ type Props = {
  * - Mentions: https://tiptap.dev/docs/examples/advanced/mentions
  */
 export const TextEditor = ({ editor }: Props) => {
+  const { t } = useTranslation();
+
   const editorState = useEditorState({
     editor,
     selector: (ctx) => {
@@ -53,14 +56,14 @@ export const TextEditor = ({ editor }: Props) => {
           <div className="mb-4 d-flex gap-2">
             <ButtonGroup>
               <Button
-                title="Normal Text"
+                title={t("textEditor.normalText")}
                 onClick={() => editor?.chain().focus().setParagraph().run()}
                 variant={"outline-secondary"}
               >
-                Normal text
+                {t("textEditor.normalText")}
               </Button>
               <Button
-                title="Headline 1"
+                title={t("textEditor.headline1")}
                 active={editorState?.isHeading1}
                 onClick={() =>
                   editor?.chain().focus().toggleHeading({ level: 1 }).run()
@@ -70,7 +73,7 @@ export const TextEditor = ({ editor }: Props) => {
                 <IconH1 />
               </Button>
               <Button
-                title="Headline 2"
+                title={t("textEditor.headline2")}
                 onClick={() =>
                   editor?.chain().focus().toggleHeading({ level: 2 }).run()
                 }
@@ -80,7 +83,7 @@ export const TextEditor = ({ editor }: Props) => {
                 <IconH2 />
               </Button>
               <Button
-                title="Headline 3"
+                title={t("textEditor.headline3")}
                 onClick={() =>
                   editor?.chain().focus().toggleHeading({ level: 3 }).run()
                 }
@@ -93,7 +96,7 @@ export const TextEditor = ({ editor }: Props) => {
 
             <ButtonGroup>
               <Button
-                title="Bold"
+                title={t("textEditor.bold")}
                 onClick={() => editor?.chain().focus().toggleBold().run()}
                 disabled={!editor?.can().chain().focus().toggleBold().run()}
                 active={editorState?.isBold}
@@ -102,7 +105,7 @@ export const TextEditor = ({ editor }: Props) => {
                 <IconBold />
               </Button>
               <Button
-                title="Italic"
+                title={t("textEditor.italic")}
                 onClick={() => editor?.chain().focus().toggleItalic().run()}
                 disabled={!editor?.can().chain().focus().toggleItalic().run()}
                 active={editorState?.isItalic}
@@ -111,7 +114,7 @@ export const TextEditor = ({ editor }: Props) => {
                 <IconItalic />
               </Button>
               <Button
-                title="Inline code"
+                title={t("textEditor.inlineCode")}
                 onClick={() => editor?.chain().focus().toggleCode().run()}
                 disabled={!editor?.can().chain().focus().toggleCode().run()}
                 active={editorState?.isCode}
@@ -123,7 +126,7 @@ export const TextEditor = ({ editor }: Props) => {
 
             <ButtonGroup>
               <Button
-                title="Bullet list"
+                title={t("textEditor.bulletList")}
                 onClick={() => editor?.chain().focus().toggleBulletList().run()}
                 active={editorState?.isBulletList}
                 variant={"outline-secondary"}
@@ -131,7 +134,7 @@ export const TextEditor = ({ editor }: Props) => {
                 <IconListUl width={24} height={24} />
               </Button>
               <Button
-                title="Numbered list"
+                title={t("textEditor.numberedList")}
                 onClick={() =>
                   editor?.chain().focus().toggleOrderedList().run()
                 }
@@ -143,7 +146,7 @@ export const TextEditor = ({ editor }: Props) => {
             </ButtonGroup>
             <ButtonGroup>
               <Button
-                title="Code block"
+                title={t("textEditor.codeBlock")}
                 onClick={() => editor?.chain().focus().setCodeBlock().run()}
                 active={editorState?.isCodeBlock}
                 variant={"outline-secondary"}

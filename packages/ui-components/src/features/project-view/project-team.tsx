@@ -3,17 +3,20 @@ import { UserName } from "../../components/user-name/user-name";
 import { Button, Table } from "react-bootstrap";
 import { AssignProjectManager } from "./assign-project-manager";
 import { AssignTeamMember } from "./assign-team-member";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   project?: ProjectResponse;
 };
 
 export const ProjectTeam = ({ project }: Props) => {
+  const { t } = useTranslation();
+
   return (
     <>
       {!project?.projectManager && (
         <div className="mb-4">
-          <div>Noch kein Projektleiter vorhanden.</div>
+          <div>{t("projectView.team.noProjectManager")}</div>
           {project && <AssignProjectManager projectId={Number(project.id)} />}
         </div>
       )}
@@ -25,8 +28,8 @@ export const ProjectTeam = ({ project }: Props) => {
       <Table>
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Rolle im Projekt</th>
+            <th>{t("projectView.team.name")}</th>
+            <th>{t("projectView.team.roleInProject")}</th>
             <th></th>
           </tr>
         </thead>
@@ -36,7 +39,7 @@ export const ProjectTeam = ({ project }: Props) => {
               <td>
                 <UserName user={project?.projectManager} />
               </td>
-              <td>Projektleiter</td>
+              <td>{t("projectView.team.projectManagerRole")}</td>
               <td></td>
             </tr>
           )}
@@ -49,10 +52,10 @@ export const ProjectTeam = ({ project }: Props) => {
                 </td>
                 <td>{projectMember.role}</td>
                 <td>
-                  <Button size="sm">View</Button>{" "}
-                  <Button size="sm">Edit</Button>{" "}
+                  <Button size="sm">{t("common.view")}</Button>{" "}
+                  <Button size="sm">{t("common.edit")}</Button>{" "}
                   <Button size="sm" variant="danger">
-                    Delete
+                    {t("common.delete")}
                   </Button>
                 </td>
               </tr>

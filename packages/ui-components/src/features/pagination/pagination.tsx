@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 import BsPagination from "react-bootstrap/Pagination";
 import { Form } from "react-bootstrap";
 
+import { useTranslation } from "../../i18n";
+
 import styles from "./styles.module.css";
 
 interface PaginationProps {
@@ -15,6 +17,7 @@ export const Pagination = ({
   onPageSelected,
   onPageSizeSelected,
 }: PaginationProps) => {
+  const { t } = useTranslation();
   const totalPages = Math.ceil(paged.total / paged.pageSize);
   const createPaginationItem = (pageNumber: number) => {
     return (
@@ -134,7 +137,7 @@ export const Pagination = ({
       }}
     >
       <div className={styles.hasMarginBottom}>
-        {paged.total} Ergebnisse gefunden
+        {t("pagination.resultsFound", { count: paged.total })}
       </div>
       {onPageSizeSelected && (
         <div
@@ -146,11 +149,11 @@ export const Pagination = ({
           }}
         >
           <div style={{ display: "flex", alignItems: "center" }}>
-            Rows per page{" "}
+            {t("pagination.rowsPerPage")}{" "}
           </div>
           <Form.Select
             size="sm"
-            aria-label="Rows per page"
+            aria-label={t("pagination.rowsPerPage")}
             defaultValue={paged.pageSize}
           >
             <option value="10" onClick={() => onPageSizeSelected(10)}>

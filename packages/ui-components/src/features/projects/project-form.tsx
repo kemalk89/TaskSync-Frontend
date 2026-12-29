@@ -10,6 +10,7 @@ import { UserName } from "../../components/user-name/user-name";
 import { QUERY_KEY_FETCH_USERS } from "../constants";
 import { TextEditor } from "../../texteditor/texteditor";
 import { useTextEditor } from "../../texteditor/use-texteditor";
+import { useTranslation } from "../../i18n";
 
 enum ProjectVisibility {
   Everybody,
@@ -38,6 +39,7 @@ export const ProjectForm = ({
   onSubmitStart,
   onSubmitFinished,
 }: ProjectFormProps) => {
+  const { t } = useTranslation();
   const { data: users, isLoading } = useQuery({
     queryKey: QUERY_KEY_FETCH_USERS,
     queryFn: async () => {
@@ -46,7 +48,7 @@ export const ProjectForm = ({
   });
 
   const editor = useTextEditor({
-    placeholder: "Hier können Details eingegeben werden...",
+    placeholder: t("common.descriptionPlaceholder"),
   });
 
   return (
@@ -61,7 +63,7 @@ export const ProjectForm = ({
       validate={(values) => {
         const errors: Partial<ProjectFormValues> = {};
         if (!values.title) {
-          errors.title = "Required";
+          errors.title = t("common.required");
         }
         return errors;
       }}
@@ -85,7 +87,9 @@ export const ProjectForm = ({
       }) => (
         <Form onSubmit={handleSubmit}>
           <FormGroup className="mb-3">
-            <FormLabel htmlFor="visibility">Visiblity</FormLabel>
+            <FormLabel htmlFor="visibility">
+              {t("projects.form.visibility")}
+            </FormLabel>
             <FormControl
               id="visibility"
               as="select"
@@ -94,18 +98,18 @@ export const ProjectForm = ({
               onChange={handleChange}
               onBlur={handleBlur}
             >
-              {Object.keys(ProjectVisibility)
-                .filter((key) => isNaN(Number(key)))
-                .map((key) => (
-                  <option key={key} value={key}>
-                    {key}
-                  </option>
-                ))}
+              <option value={ProjectVisibility[ProjectVisibility.Everybody]}>
+                {t("projects.form.visibilityEverybody")}
+              </option>
+              <option value={ProjectVisibility[ProjectVisibility.TeamOnly]}>
+                {t("projects.form.visibilityTeamOnly")}
+              </option>
             </FormControl>
           </FormGroup>
           <FormGroup className="mb-3">
             <FormLabel htmlFor="title">
-              Titel <span className="required-field-asterisk">*</span>
+              {t("common.title")}{" "}
+              <span className="required-field-asterisk">*</span>
             </FormLabel>
             <FormControl
               id="title"
@@ -121,15 +125,17 @@ export const ProjectForm = ({
           </FormGroup>
           <FormGroup className="mb-3">
             <FormLabel onClick={() => editor?.commands.focus()}>
-              Beschreibung
+              {t("common.description")}
             </FormLabel>
             <TextEditor editor={editor} />
           </FormGroup>
 
           <FormGroup className="mb-3">
-            <FormLabel htmlFor="projectManager">Projektleiter</FormLabel>
+            <FormLabel htmlFor="projectManager">
+              {t("projects.form.projectManager")}
+            </FormLabel>
             <Select
-              placeholder="Nach einer Person suchen..."
+              placeholder={t("common.searchPersonPlaceholder")}
               value={values.projectManagerId ?? ""}
               disabled={isLoading}
               onChange={(value) =>
@@ -145,7 +151,7 @@ export const ProjectForm = ({
               }
             />
           </FormGroup>
-          <div>Team members (What is role of this member?)</div>
+          <div>{t("projects.form.teamMembersHint")}</div>
         </Form>
       )}
     </Formik>

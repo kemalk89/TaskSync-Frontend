@@ -6,7 +6,7 @@ import { SixDigitCodeInput } from "@app/ui-lib";
 import { useStartOnboarding } from "./useStartOnboarding";
 import { useVerifyOnboardingCode } from "./useVerifyOnboardingCode";
 import { useContext } from "react";
-import { ToastContext } from "@app/ui-components";
+import { ToastContext, useTranslation } from "@app/ui-components";
 
 const CODE_LENGTH = 6;
 
@@ -18,20 +18,21 @@ export const EnterEmailVerificationCodeForm = ({
   onVerified: (code: string) => void;
 }) => {
   const verifyOnboardingCode = useVerifyOnboardingCode();
+  const { t } = useTranslation();
 
   return (
     <>
       <div className="mt-4">
-        Open your email inbox ({email}) and enter the verification code:
+        {t("onboarding.openInbox", { email })}
       </div>
       <Formik<EnterEmailVerificationCodeFormValues>
         initialValues={{ code: "" }}
         validate={(values) => {
           const errors: Partial<EnterEmailVerificationCodeFormValues> = {};
           if (!values.code) {
-            errors.code = "Required";
+            errors.code = t("common.required");
           } else if (values.code.length < CODE_LENGTH) {
-            errors.code = "The verification code is incomplete";
+            errors.code = t("onboarding.verificationCodeIncomplete");
           }
           return errors;
         }}
@@ -60,6 +61,7 @@ export const EnterEmailVerificationCodeForm = ({
 const EnterEmailVerificationCodeFields = ({ email }: { email: string }) => {
   const startOnboarding = useStartOnboarding();
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
   const { values, errors, touched, handleSubmit, setFieldValue, isSubmitting } =
     useFormikContext<EnterEmailVerificationCodeFormValues>();
 
@@ -68,7 +70,7 @@ const EnterEmailVerificationCodeFields = ({ email }: { email: string }) => {
       onSuccess(response) {
         if (response.status === "success") {
           newToast({
-            msg: `Ein neuer Code wurde geschickt an ${email}. Bitte Email Postfach überprüfen.`,
+            msg: t("onboarding.newCodeSent", { email }),
             type: "success",
           });
         }
@@ -90,19 +92,19 @@ const EnterEmailVerificationCodeFields = ({ email }: { email: string }) => {
       )}
       <div className="d-flex justify-content-center mt-2">
         <Button type="submit" className="w-100" disabled={isSubmitting}>
-          Submit Code
+          {t("onboarding.submitCode")}
         </Button>
       </div>
 
       <div className="d-flex justify-content-center align-items-center mt-4">
-        Didn&apos;t receive an email?{" "}
+        {t("onboarding.didntReceiveEmail")}{" "}
         <Button
           type="button"
           variant="link"
           disabled={startOnboarding.isPending}
           onClick={resendEmail}
         >
-          Resend email
+          {t("onboarding.resendEmail")}
         </Button>
       </div>
     </Form>

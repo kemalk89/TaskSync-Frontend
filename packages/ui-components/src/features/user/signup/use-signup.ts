@@ -2,9 +2,11 @@ import { useMutation } from "@tanstack/react-query";
 import { SignupFormValues } from "./signup-form";
 import { useContext } from "react";
 import { ToastContext } from "../../../toast";
+import { useTranslation } from "../../../i18n";
 
 export const useSignup = () => {
   const { newToast } = useContext(ToastContext);
+  const { t } = useTranslation();
 
   return useMutation({
     mutationFn: async (data: SignupFormValues) => {
@@ -22,18 +24,18 @@ export const useSignup = () => {
         if (response.status === 500) {
           newToast({
             type: "error",
-            msg: "Ein technischer Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.",
+            msg: t("signup.technicalError"),
           });
         } else {
           newToast({
             type: "error",
-            msg: "Ungültige E-Mail-Adresse oder Passwort.",
+            msg: t("signup.invalidEmailOrPassword"),
           });
         }
       } else {
         newToast({
           type: "success",
-          msg: "Registrierung erfolgreich.",
+          msg: t("signup.success"),
         });
       }
     },

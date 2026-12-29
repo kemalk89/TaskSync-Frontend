@@ -1,5 +1,6 @@
 import { TicketResponse } from "@app/api";
 import { Badge } from "react-bootstrap";
+import { useTranslation } from "../../i18n";
 
 export const getTicketStatusBadgeBg = (statusId?: number) => {
   if (statusId === 2) {
@@ -22,6 +23,8 @@ const TicketStatusBadge = ({
 };
 
 export const TicketStatusLabel = ({ ticket }: { ticket: TicketResponse }) => {
+  const { t } = useTranslation();
+
   if (ticket.Status) {
     return (
       <TicketStatusBadge
@@ -31,5 +34,5 @@ export const TicketStatusLabel = ({ ticket }: { ticket: TicketResponse }) => {
     );
   }
 
-  return <Badge bg={"secondary"}>Noch kein Status</Badge>;
+  return <Badge bg={"secondary"}>{t("tickets.noStatus")}</Badge>;
 };

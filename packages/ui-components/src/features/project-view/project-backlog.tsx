@@ -202,13 +202,13 @@ export const ProjectBacklog = ({ project }: Props) => {
           />
         </div>
       </div>
-      <h3>Backlog</h3>
+      <h3>{t("projectView.backlogHeading")}</h3>
 
       {backlogTickets.length === 0 && (
         <Alert variant="info">
           <div className="d-flex gap-2 align-items-center">
             <div>
-              <IconInfoCircle /> Das Backlog ist leer. Gleich Ticket anlegen:
+              <IconInfoCircle /> {t("projectView.backlogEmpty")}
             </div>
             <div>
               <NewTicketDialog buttonProps={{ size: "sm" }} />

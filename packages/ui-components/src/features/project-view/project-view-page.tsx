@@ -9,6 +9,7 @@ import { useFetchProjectById, useUpdateProject } from "../project-hooks";
 import { ProjectInfo } from "./project-info";
 import { TabContentActiveSprint } from "./tab-content-active-sprint";
 import { TabContentSprints } from "./tab-content-sprints";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   projectId: number;
@@ -22,6 +23,7 @@ const TAB_HISTORY = "history";
 const TAB_PROJECT_INFO = "projectInfo";
 
 export const ProjectViewPage = ({ projectId }: Props) => {
+  const { t } = useTranslation();
   const searchParams = useSearchParams();
   const activeTab = searchParams.get("tab") || TAB_BOARD;
 
@@ -39,7 +41,7 @@ export const ProjectViewPage = ({ projectId }: Props) => {
       <EditableLine
         as="h3"
         value={projectResult?.data?.title}
-        validationMessage="Geben Sie bitte ein Titel ein."
+        validationMessage={t("common.titleRequiredValidation")}
         isSubmitting={isPending}
         isSuccess={isSuccess}
         onSubmit={(newTitle) => mutate({ title: newTitle })}
@@ -50,7 +52,7 @@ export const ProjectViewPage = ({ projectId }: Props) => {
             className={`nav-link ${activeTab === TAB_BACKLOG ? "active" : ""}`}
             href={`?tab=${TAB_BACKLOG}`}
           >
-            Backlog
+            {t("projectView.tabs.backlog")}
           </Link>
         </li>
         <li className="nav-item">
@@ -58,7 +60,7 @@ export const ProjectViewPage = ({ projectId }: Props) => {
             className={`nav-link ${activeTab === TAB_BOARD ? "active" : ""}`}
             href={`?tab=${TAB_BOARD}`}
           >
-            Aktives Board
+            {t("projectView.tabs.board")}
           </Link>
         </li>
         <li className="nav-item">
@@ -66,7 +68,7 @@ export const ProjectViewPage = ({ projectId }: Props) => {
             className={`nav-link ${activeTab === TAB_SPRINTS ? "active" : ""}`}
             href={`?tab=${TAB_SPRINTS}`}
           >
-            Sprints
+            {t("projectView.tabs.sprints")}
           </Link>
         </li>
         <li className="nav-item">
@@ -74,7 +76,7 @@ export const ProjectViewPage = ({ projectId }: Props) => {
             className={`nav-link ${activeTab === TAB_TEAM ? "active" : ""}`}
             href={`?tab=${TAB_TEAM}`}
           >
-            Team
+            {t("projectView.tabs.team")}
           </Link>
         </li>
         <li className="nav-item">
@@ -82,7 +84,7 @@ export const ProjectViewPage = ({ projectId }: Props) => {
             className={`nav-link ${activeTab === TAB_HISTORY ? "active" : ""}`}
             href={`?tab=${TAB_HISTORY}`}
           >
-            History
+            {t("projectView.tabs.history")}
           </Link>
         </li>
         <li className="nav-item">
@@ -90,7 +92,7 @@ export const ProjectViewPage = ({ projectId }: Props) => {
             className={`nav-link ${activeTab === TAB_PROJECT_INFO ? "active" : ""}`}
             href={`?tab=${TAB_PROJECT_INFO}`}
           >
-            Info
+            {t("projectView.tabs.info")}
           </Link>
         </li>
       </ul>
@@ -102,7 +104,9 @@ export const ProjectViewPage = ({ projectId }: Props) => {
         <ProjectBacklog project={projectResult?.data} />
       )}
       {activeTab === TAB_SPRINTS && <TabContentSprints projectId={projectId} />}
-      {activeTab === TAB_HISTORY && <div>History</div>}
+      {activeTab === TAB_HISTORY && (
+        <div>{t("projectView.tabs.history")}</div>
+      )}
       {activeTab === TAB_PROJECT_INFO && (
         <ProjectInfo project={projectResult?.data} />
       )}

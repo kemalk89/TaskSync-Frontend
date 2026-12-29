@@ -4,14 +4,16 @@ import { Formik } from "formik";
 import { SignupForm, SignupFormValues } from "./signup-form";
 import { useSignup } from "./use-signup";
 import Link from "next/link";
+import { useTranslation } from "../../../i18n";
 
 export const SignupPage = () => {
   const signup = useSignup();
+  const { t } = useTranslation();
 
   return (
     <div className="d-flex justify-content-center">
       <div style={{ width: "500px" }}>
-        <h3>Registrierung</h3>
+        <h3>{t("signup.title")}</h3>
         <Formik<SignupFormValues>
           initialValues={{
             email: "",
@@ -20,10 +22,10 @@ export const SignupPage = () => {
           validate={(values) => {
             const errors: Partial<SignupFormValues> = {};
             if (!values.email) {
-              errors.email = "Required";
+              errors.email = t("common.required");
             }
             if (!values.password) {
-              errors.password = "Required";
+              errors.password = t("common.required");
             }
             return errors;
           }}
@@ -39,7 +41,8 @@ export const SignupPage = () => {
           <SignupForm />
         </Formik>
         <div className="mt-4">
-          Already have an account? <Link href="/user/login">Login</Link>
+          {t("signup.alreadyHaveAccountPrefix")}{" "}
+          <Link href="/user/login">{t("signup.loginLink")}</Link>
         </div>
       </div>
     </div>

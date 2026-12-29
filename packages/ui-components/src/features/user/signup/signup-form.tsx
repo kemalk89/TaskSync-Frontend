@@ -8,6 +8,7 @@ import {
   FormGroup,
   FormLabel,
 } from "react-bootstrap";
+import { useTranslation } from "../../../i18n";
 
 export const SignupForm = () => {
   const {
@@ -19,11 +20,12 @@ export const SignupForm = () => {
     handleBlur,
     isSubmitting,
   } = useFormikContext<SignupFormValues>();
+  const { t } = useTranslation();
 
   return (
     <Form onSubmit={handleSubmit}>
       <FormGroup className="mb-3">
-        <FormLabel htmlFor="email">E-Mail</FormLabel>
+        <FormLabel htmlFor="email">{t("signup.email")}</FormLabel>
         <FormControl
           id="email"
           name="email"
@@ -37,7 +39,7 @@ export const SignupForm = () => {
         </FormControl.Feedback>
       </FormGroup>
       <FormGroup className="mb-3">
-        <FormLabel htmlFor="password">Password</FormLabel>
+        <FormLabel htmlFor="password">{t("signup.password")}</FormLabel>
         <FormControl
           id="password"
           name="password"
@@ -52,7 +54,7 @@ export const SignupForm = () => {
         </FormControl.Feedback>
       </FormGroup>
       <Button type="submit" disabled={isSubmitting}>
-        Registrieren
+        {t("signup.registerButton")}
       </Button>
     </Form>
   );

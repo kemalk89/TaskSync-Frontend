@@ -28,7 +28,7 @@ test("Register and login with username and password", async ({
   await page.getByRole("textbox", { name: "Password" }).fill("wrong-pw");
   await page.getByRole("button", { name: "Login", exact: true }).click();
   await expect(
-    page.getByText("Die eingegebenen Zugangsdaten sind leider nicht korrekt"),
+    page.getByText("The credentials you entered are not correct"),
   ).toBeVisible();
 
   // Try login again with correct credentials
@@ -40,7 +40,7 @@ test("Register and login with username and password", async ({
   // Visit projects page where at least one project should exist
   await page.getByRole("link", { name: "Projects" }).click();
   await expect(
-    page.getByRole("button", { name: "Neues Projekt anlegen" }),
+    page.getByRole("button", { name: "Create new project" }),
   ).toBeVisible();
   await expect(page.getByRole("row").nth(1)).toBeVisible();
 

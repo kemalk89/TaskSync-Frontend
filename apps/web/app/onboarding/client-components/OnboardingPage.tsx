@@ -9,9 +9,11 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { EnterFirstProjectNameForm } from "./EnterFirstProjectNameForm";
 import { EnterWorkspaceNameForm } from "./EnterWorkspaceNameForm";
+import { useTranslation } from "@app/ui-components";
 
 export const OnboardingPage = () => {
   const router = useRouter();
+  const { t } = useTranslation();
   const [view, setView] = useState<
     null | "code" | "password" | "workspaceName" | "projectName"
   >(null);
@@ -19,11 +21,11 @@ export const OnboardingPage = () => {
   const [emailVerificationCode, setEmailVerificationCode] = useState("");
 
   const getTitle = () => {
-    if (view === null) return "Los geht's";
-    if (view === "code") return "Verify your email";
-    if (view === "password") return "Set your password";
-    if (view === "workspaceName") return "Enter name of your Workspace";
-    if (view === "projectName") return "Enter name of your first project";
+    if (view === null) return t("onboarding.startTitle");
+    if (view === "code") return t("onboarding.verifyEmailTitle");
+    if (view === "password") return t("onboarding.passwordTitle");
+    if (view === "workspaceName") return t("onboarding.workspaceNameTitle");
+    if (view === "projectName") return t("onboarding.projectNameTitle");
     return "";
   };
 

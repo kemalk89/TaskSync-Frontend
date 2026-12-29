@@ -2,10 +2,12 @@
 
 import { ConfirmationModal } from "./confirmation-modal";
 import { useConfirmationModal } from "./confirmation-modal-context";
+import { useTranslation } from "../../i18n";
 
 export const ConfirmationModalContainer = () => {
   const { show, current, callbacks, closeConfirmationModal } =
     useConfirmationModal();
+  const { t } = useTranslation();
 
   return (
     <div className="confirmation-modal-container">
@@ -20,7 +22,7 @@ export const ConfirmationModalContainer = () => {
           }
         }}
         confirmButtonDisabled={!!current?.isPending}
-        confirmButtonText={"Delete"}
+        confirmButtonText={t("common.delete")}
         title={current?.title}
         show={!!show}
       />

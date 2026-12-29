@@ -16,12 +16,14 @@ import {
 } from "react-bootstrap";
 import { Select } from "../../select";
 import { UserName } from "../../components/user-name/user-name";
+import { useTranslation } from "../../i18n";
 
 type Props = {
   projectId?: number;
 };
 
 export const AssignTeamMember = ({ projectId }: Props) => {
+  const { t } = useTranslation();
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const {
@@ -50,7 +52,7 @@ export const AssignTeamMember = ({ projectId }: Props) => {
 
   return (
     <NewFormModal<FormValues>
-      title="Neues Mitglied im Team"
+      title={t("projectView.assignTeamMember.title")}
       renderButton={() => {
         return (
           <Button
@@ -59,7 +61,7 @@ export const AssignTeamMember = ({ projectId }: Props) => {
               refetch();
             }}
           >
-            Neue Person hinzufügen
+            {t("projectView.assignTeamMember.addButton")}
           </Button>
         );
       }}
@@ -76,7 +78,7 @@ export const AssignTeamMember = ({ projectId }: Props) => {
           validate={(values) => {
             const errors: Partial<ProjectFormValues> = {};
             if (!values.userId) {
-              errors.projectManagerId = "Required";
+              errors.projectManagerId = t("common.required");
             }
             return errors;
           }}
@@ -99,11 +101,12 @@ export const AssignTeamMember = ({ projectId }: Props) => {
             <Form onSubmit={handleSubmit}>
               <FormGroup className="mb-3">
                 <FormLabel htmlFor="userId">
-                  Person <span className="required-field-asterisk">*</span>
+                  {t("projectView.assignTeamMember.person")}{" "}
+                  <span className="required-field-asterisk">*</span>
                 </FormLabel>
                 <Select
                   isInvalid={touched.userId && !!errors.userId}
-                  placeholder="Nach einer Person suchen..."
+                  placeholder={t("common.searchPersonPlaceholder")}
                   value={values.userId ? values.userId : ""}
                   disabled={isLoading}
                   onChange={(value) => setFieldValue("userId", value, false)}
@@ -123,13 +126,13 @@ export const AssignTeamMember = ({ projectId }: Props) => {
 
               <FormGroup className="mb-3">
                 <FormLabel htmlFor="roleInProject">
-                  Rolle im Projekt{" "}
+                  {t("projectView.assignTeamMember.roleInProject")}{" "}
                   <span className="required-field-asterisk">*</span>
                 </FormLabel>
                 <FormControl
                   id="roleInProject"
                   name="roleInProject"
-                  placeholder="Welche Rolle hat diese Person im Projekt?"
+                  placeholder={t("projectView.assignTeamMember.rolePlaceholder")}
                   value={values.roleInProject}
                   onChange={handleChange}
                   onBlur={handleBlur}

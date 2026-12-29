@@ -50,7 +50,11 @@ export const ToastContainer = () => {
               )}
             </strong>
           </Toast.Header>
-          <Toast.Body>{toastMsg.msg}</Toast.Body>
+          <Toast.Body>
+            {toastMsg.translationKey
+              ? t(toastMsg.translationKey, toastMsg.translationParams)
+              : toastMsg.msg}
+          </Toast.Body>
         </Toast>
       ))}
     </BsToastContainer>

@@ -4,7 +4,17 @@ import { createContext } from "react";
 
 export type ToastMessage = {
   id?: string;
-  msg: string;
+  /**
+   * Only used when no `translationKey` is provided.
+   */
+  msg?: string;
+  /**
+   * Translation key for the toast message. It is resolved when the toast is
+   * rendered, so the toast is always displayed in the currently active
+   * language.
+   */
+  translationKey?: string;
+  translationParams?: Record<string, string | number>;
   type: "error" | "success";
   duration?: number;
 };

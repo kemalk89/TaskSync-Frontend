@@ -41,11 +41,14 @@ export const SettingsPage = () => {
 
 const useChangeCurrentUsersLanguage = () => {
   const { newToast } = useContext(ToastContext);
-  const { changeLanguage, t } = useTranslation();
+  const { changeLanguage } = useTranslation();
 
   return useMutation({
     mutationFn: async (newLanguage: string) => {
       const lng = await getAPI().patch.changeCurrentUsersLanguage(newLanguage);
+      if (lng.status === "error" || !lng.data) {
+        throw new Error(String(lng.statusCode));
+      }
       const newDictionaryResponse = await fetch(
         "/api/changeLanguage/" + lng.data,
         {
@@ -53,12 +56,24 @@ const useChangeCurrentUsersLanguage = () => {
         },
       );
       const newDictionary = await newDictionaryResponse.json();
-      changeLanguage(lng.data!, newDictionary.dictionary);
+      if (!newDictionaryResponse.ok || !newDictionary.dictionary) {
+        throw new Error(String(newDictionaryResponse.status));
+      }
+      changeLanguage(lng.data, newDictionary.dictionary);
     },
     onSuccess: () => {
       newToast({
-        msg: t("settings.languageChanged"),
+        translationKey: "settings.languageChanged",
         type: "success",
+      });
+    },
+    onError: (error) => {
+      newToast({
+        translationKey: "common.errorWithStatusCode",
+        translationParams: {
+          statusCode: error instanceof Error ? error.message : "",
+        },
+        type: "error",
       });
     },
   });

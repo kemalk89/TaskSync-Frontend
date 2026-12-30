@@ -39,7 +39,7 @@ const patch = async <T>(
   });
 
   if (!res.ok) {
-    var textData = await res.text();
+    const textData = await res.text();
     return {
       status: "error",
       statusCode: res.status,
@@ -71,7 +71,7 @@ const post = async <T>(
     });
 
     if (!res.ok) {
-      var textData = await res.text();
+      const textData = await res.text();
       return {
         status: "error",
         statusCode: res.status,
@@ -109,7 +109,7 @@ const get = async <T>(
     });
 
     if (!res.ok) {
-      var textData = await res.text();
+      const textData = await res.text();
       return {
         status: "error",
         statusCode: res.status,
@@ -141,7 +141,7 @@ const remove = async (url: string, headers: Record<string, string> = {}) => {
   });
 
   if (!res.ok) {
-    var textData = await res.text();
+    const textData = await res.text();
     return {
       status: "error",
       statusCode: res.status,

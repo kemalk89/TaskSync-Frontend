@@ -26,9 +26,9 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
  */
 export default async function Page({
   searchParams,
-}: {
+}: Readonly<{
   searchParams: SearchParams;
-}) {
+}>) {
   const params = await searchParams;
   const callbackUrl =
     typeof params.callbackUrl === "string" ? params.callbackUrl : "/";

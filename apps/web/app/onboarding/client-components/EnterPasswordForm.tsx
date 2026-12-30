@@ -24,9 +24,7 @@ type PasswordRequirement = {
   isFulfilled: (password: string) => boolean;
 };
 
-const getPasswordRequirements = (
-  t: TFunction,
-): PasswordRequirement[] => [
+const getPasswordRequirements = (t: TFunction): PasswordRequirement[] => [
   {
     label: t("onboarding.passwordMinLength", { count: MIN_PASSWORD_LENGTH }),
     isFulfilled: (password) => password.length >= MIN_PASSWORD_LENGTH,
@@ -192,7 +190,7 @@ export const EnterPasswordForm = ({
           { email, password: values.password, emailVerificationCode },
           {
             onSettled: () => setSubmitting(false),
-            onSuccess: async (response) => {
+            onSuccess: (response) => {
               if (response.status === "success") {
                 onSubmitted(values.password);
               }

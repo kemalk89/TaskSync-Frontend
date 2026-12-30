@@ -17,8 +17,7 @@ import {
 } from "../../../../api/src/request.models";
 import { ToastContext, ToastMessage } from "../../toast";
 import { useContext } from "react";
-import { useTranslation } from "../../i18n";
-import { TFunction } from "../../i18n";
+import { useTranslation, TFunction } from "../../i18n";
 import {
   getQueryKeyFetchProjectMembers,
   QUERY_KEY_FETCH_PROJECT_BY_ID,

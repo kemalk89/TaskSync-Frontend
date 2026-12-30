@@ -21,11 +21,21 @@ export const OnboardingPage = () => {
   const [emailVerificationCode, setEmailVerificationCode] = useState("");
 
   const getTitle = () => {
-    if (view === null) return t("onboarding.startTitle");
-    if (view === "code") return t("onboarding.verifyEmailTitle");
-    if (view === "password") return t("onboarding.passwordTitle");
-    if (view === "workspaceName") return t("onboarding.workspaceNameTitle");
-    if (view === "projectName") return t("onboarding.projectNameTitle");
+    if (view === null) {
+      return t("onboarding.startTitle");
+    }
+    if (view === "code") {
+      return t("onboarding.verifyEmailTitle");
+    }
+    if (view === "password") {
+      return t("onboarding.passwordTitle");
+    }
+    if (view === "workspaceName") {
+      return t("onboarding.workspaceNameTitle");
+    }
+    if (view === "projectName") {
+      return t("onboarding.projectNameTitle");
+    }
     return "";
   };
 

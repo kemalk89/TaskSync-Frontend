@@ -248,7 +248,9 @@ async function refreshTokensByProviderAuth0(token: JWT) {
 
     const tokensOrError = await response.json();
 
-    if (!response.ok) throw tokensOrError;
+    if (!response.ok) {
+      throw tokensOrError;
+    }
 
     const newTokens = tokensOrError as {
       access_token: string;
@@ -290,7 +292,9 @@ async function refreshTokensByProviderCredentials(token: JWT) {
 
     const tokensOrError = await response.json();
 
-    if (!response.ok) throw tokensOrError;
+    if (!response.ok) {
+      throw tokensOrError;
+    }
 
     const newTokens = tokensOrError as {
       accessToken: string;

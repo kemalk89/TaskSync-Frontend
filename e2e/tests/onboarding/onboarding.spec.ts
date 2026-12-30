@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { registerNewUser } from "./commands/commands";
+import { registerNewUser } from "./../commands/commands";
 
 // Reset storage state to avoid being authenticated
 test.use({ storageState: { cookies: [], origins: [] } });

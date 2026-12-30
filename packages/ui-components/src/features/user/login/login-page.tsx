@@ -70,7 +70,13 @@ export const LoginPage = () => {
             <Button
               variant="outline-dark"
               className="w-100"
-              onClick={() => signIn("auth0", { redirectTo: callbackUrl })}
+              onClick={() =>
+                signIn("auth0", {
+                  redirectTo: `/onboarding-auth0?callbackUrl=${encodeURIComponent(
+                    callbackUrl,
+                  )}`,
+                })
+              }
             >
               Auth0
             </Button>

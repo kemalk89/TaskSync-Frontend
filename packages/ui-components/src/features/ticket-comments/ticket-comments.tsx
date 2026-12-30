@@ -124,7 +124,9 @@ export const TicketComments = ({ ticketId }: Props) => {
             type="text"
             placeholder={t("comments.placeholder")}
             onClick={() => {
-              if (editor) editor.commands.setContent("");
+              if (editor) {
+                editor.commands.setContent("");
+              }
               setIsEditorVisible(true);
             }}
           />

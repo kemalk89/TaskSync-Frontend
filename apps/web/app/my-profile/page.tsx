@@ -6,7 +6,9 @@ import { getCurrentLanguage, getDictionary } from "../dictionaries";
 export async function generateMetadata(): Promise<Metadata> {
   const session = await auth();
 
-  if (!session?.user) return {};
+  if (!session?.user) {
+    return {};
+  }
 
   const lang = await getCurrentLanguage();
   const dict = await getDictionary(lang);
@@ -19,7 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Page() {
   const session = await auth();
 
-  if (!session?.user) return null;
+  if (!session?.user) {
+    return null;
+  }
 
   const lang = await getCurrentLanguage();
   const dict = await getDictionary(lang);

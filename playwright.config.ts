@@ -26,14 +26,15 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-    { name: "setup", testMatch: /.*\.setup\.ts/ },
+    { name: "auth0-setup", testMatch: "auth0-setup/**/*.setup.ts" },
     {
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
         storageState: "e2e/playwright/.auth/user.json",
       },
-      dependencies: ["setup"],
+      testIgnore: ["auth0-setup/**"],
+      dependencies: ["auth0-setup"],
     },
 
     // {

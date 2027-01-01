@@ -17,6 +17,7 @@ type Props<T> = {
   title: string;
   buttonLabel?: string;
   buttonProps?: ButtonProps;
+  buttonDisabled?: boolean;
   renderButton?: () => ReactNode;
   open?: boolean;
   onCloseDialog: () => void;
@@ -25,6 +26,7 @@ type Props<T> = {
     setIsSubmitting: (value: boolean) => void;
     formRef: Ref<FormikProps<T>>;
   }) => ReactNode;
+  modalSize?: "sm" | "lg" | "xl";
 };
 
 /**
@@ -37,11 +39,13 @@ export const NewFormModal = <T,>({
   title,
   buttonLabel,
   buttonProps = {},
+  buttonDisabled,
   open,
   onOpenDialog,
   onCloseDialog,
   children,
   renderButton,
+  modalSize = "xl",
 }: Props<T>) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const formRef = useRef<FormikProps<T>>(null);
@@ -53,13 +57,22 @@ export const NewFormModal = <T,>({
         renderButton()
       ) : (
         <div className="d-flex justify-content-end">
-          <Button {...buttonProps} onClick={onOpenDialog}>
+          <Button
+            {...buttonProps}
+            onClick={onOpenDialog}
+            disabled={buttonDisabled}
+          >
             {buttonLabel}
           </Button>
         </div>
       )}
 
-      <Modal size="xl" fullscreen="lg-down" show={open} onHide={onCloseDialog}>
+      <Modal
+        size={modalSize}
+        fullscreen="lg-down"
+        show={open}
+        onHide={onCloseDialog}
+      >
         <ModalHeader closeButton>
           <ModalTitle>{title}</ModalTitle>
         </ModalHeader>

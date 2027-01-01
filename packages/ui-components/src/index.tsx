@@ -25,6 +25,9 @@ export { UsersPage } from "./features/users/users-page";
 // Settings
 export { SettingsPage } from "./features/settings/settings-page";
 
+// Icons
+export * from "./icons/icons";
+
 // Common
 export { NewFormModal } from "./NewFormModal/NewFormModal";
 export type { ToastMessage } from "./toast";
@@ -42,3 +45,4 @@ export type { TFunction } from "./i18n";
 export { SUPPORTED_LANGUAGES } from "./i18n/constants";
 export { CurrentUserRolesContext } from "./context/CurrentUserRolesContext";
 export { InfoAlert } from "./alerts/InfoAlert";
+export { FormControlTextField } from "./components/forms/FormControlTextField";

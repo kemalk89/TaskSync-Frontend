@@ -72,7 +72,7 @@ export const LoginPage = () => {
               className="w-100"
               onClick={() =>
                 signIn("auth0", {
-                  redirectTo: `/onboarding-auth0?callbackUrl=${encodeURIComponent(
+                  redirectTo: `/onboarding?view=workspaceName&callbackUrl=${encodeURIComponent(
                     callbackUrl,
                   )}`,
                 })

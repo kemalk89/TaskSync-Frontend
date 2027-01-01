@@ -11,12 +11,22 @@ import { EnterFirstProjectNameForm } from "./EnterFirstProjectNameForm";
 import { EnterWorkspaceNameForm } from "./EnterWorkspaceNameForm";
 import { useTranslation } from "@app/ui-components";
 
-export const OnboardingPage = () => {
+export type OnboardingPageViews =
+  | null
+  | "code"
+  | "password"
+  | "workspaceName"
+  | "projectName";
+
+type Props = {
+  currentView?: OnboardingPageViews;
+  callbackUrl?: string;
+};
+
+export const OnboardingPage = ({ callbackUrl, currentView = null }: Props) => {
   const router = useRouter();
   const { t } = useTranslation();
-  const [view, setView] = useState<
-    null | "code" | "password" | "workspaceName" | "projectName"
-  >(null);
+  const [view, setView] = useState<OnboardingPageViews>(currentView);
   const [email, setEmail] = useState<string>("");
   const [emailVerificationCode, setEmailVerificationCode] = useState("");
 
@@ -85,7 +95,11 @@ export const OnboardingPage = () => {
       {view === "projectName" && (
         <EnterFirstProjectNameForm
           onSubmitted={(projectId) => {
-            router.push(`/projects/${projectId}?tab=backlog`);
+            const target =
+              callbackUrl && callbackUrl !== "/"
+                ? callbackUrl
+                : `/projects/${projectId}?tab=backlog`;
+            router.push(target);
           }}
         />
       )}

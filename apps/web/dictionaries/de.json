@@ -102,6 +102,15 @@
     "codeVerifyError": "Beim Überprüfen Ihres Codes ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut.",
     "workspaceCreateError": "Arbeitsbereich konnte nicht erstellt werden. Es ist etwas schiefgelaufen. Bitte versuchen Sie es später erneut."
   },
+  "workspaces": {
+    "name": "Name",
+    "owner": "Owner",
+    "delete": "Löschen",
+    "deleteTitle": "Arbeitsbereich löschen",
+    "deleteConfirm": "Möchten Sie den Arbeitsbereich \"{name}\" wirklich löschen? Dies kann nicht rückgängig gemacht werden.",
+    "deleteSuccess": "Arbeitsbereich \"{name}\" wurde gelöscht.",
+    "deleteError": "Arbeitsbereich konnte nicht gelöscht werden. Bitte versuchen Sie es später erneut."
+  },
   "navbar": {
     "workspaces": "Arbeitsbereiche",
     "projects": "Projekte",

@@ -102,6 +102,15 @@
     "codeVerifyError": "Something went wrong while verifying your code. Please try again later.",
     "workspaceCreateError": "Could not create workspace. Something went wrong. Please try again later."
   },
+  "workspaces": {
+    "name": "Name",
+    "owner": "Owner",
+    "delete": "Delete",
+    "deleteTitle": "Delete workspace",
+    "deleteConfirm": "Do you really want to delete the workspace \"{name}\"? This cannot be undone.",
+    "deleteSuccess": "Workspace \"{name}\" deleted successfully.",
+    "deleteError": "Workspace could not be deleted. Please try again later."
+  },
   "navbar": {
     "workspaces": "Workspaces",
     "projects": "Projects",

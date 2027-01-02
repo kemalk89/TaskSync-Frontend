@@ -484,6 +484,12 @@ export const getAPI = () => {
       > => {
         return get(`${getBaseUrl()}${getContext()}/v1/workspace`, headers);
       },
+      deleteWorkspace: async (workspaceId: number) => {
+        return remove(
+          `${getBaseUrl()}${getContext()}/v1/workspace/${workspaceId}`,
+          headers,
+        );
+      },
     },
     onboarding: {
       start: async (email: string): Promise<ApiResponse<boolean>> => {

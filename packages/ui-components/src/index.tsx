@@ -35,6 +35,7 @@ export { ToastContext, ToastContainer } from "./toast";
 export {
   ConfirmationModalContainer,
   ConfirmationModalProvider,
+  useConfirmationModal,
 } from "./components/confirmation-modal";
 export type {
   ConfirmationModalContentData,

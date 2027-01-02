@@ -102,6 +102,15 @@
     "codeVerifyError": "Kodunuz doğrulanırken bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin.",
     "workspaceCreateError": "Çalışma alanı oluşturulamadı. Bir şeyler ters gitti. Lütfen daha sonra tekrar deneyin."
   },
+  "workspaces": {
+    "name": "Ad",
+    "owner": "Owner",
+    "delete": "Sil",
+    "deleteTitle": "Çalışma alanını sil",
+    "deleteConfirm": "\"{name}\" çalışma alanını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+    "deleteSuccess": "\"{name}\" çalışma alanı silindi.",
+    "deleteError": "Çalışma alanı silinemedi. Lütfen daha sonra tekrar deneyin."
+  },
   "navbar": {
     "workspaces": "Workspaces",
     "projects": "Projeler",
